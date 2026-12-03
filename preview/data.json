@@ -55,22 +55,28 @@
    "description": "<p>Czarna koszulka z dużą grafiką demona Himery i chromowanym napisem na plecach oraz małym czerwonym logo z przodu.</p>",
    "images": [
     {
-     "src": "/media/koszulka-tyl.webp",
-     "alt": "Koszulka Himery, tył",
-     "width": 751,
-     "height": 769
+     "src": "/media/koszulka-foto-1.webp",
+     "alt": "Koszulka Himery, grafika na plecach",
+     "width": 1100,
+     "height": 1650
     },
     {
-     "src": "/media/koszulka-przod.webp",
+     "src": "/media/koszulka-foto-2.webp",
+     "alt": "Koszulka Himery w duecie",
+     "width": 1100,
+     "height": 1650
+    },
+    {
+     "src": "/media/koszulka-foto-3.webp",
+     "alt": "Logo Himery na piersi",
+     "width": 1100,
+     "height": 1650
+    },
+    {
+     "src": "/media/koszulka-foto-4.webp",
      "alt": "Koszulka Himery, przód",
-     "width": 752,
-     "height": 773
-    },
-    {
-     "src": "/media/koszulka.webp",
-     "alt": "Koszulka Himery, przód i tył",
-     "width": 1536,
-     "height": 1024
+     "width": 1100,
+     "height": 1650
     }
    ],
    "showcase": "/media/koszulka-tyl.webp",
@@ -95,22 +101,28 @@
    "description": "<p>Kominiarka z logo Himery, ta sama, którą widzisz na nagraniach. Lekki, oddychający materiał, haft na wysokości ust.</p>",
    "images": [
     {
-     "src": "/media/kominiarka-czarna.webp",
-     "alt": "Kominiarka Himery, czarna",
-     "width": 1024,
-     "height": 1272
+     "src": "/media/kominiarka-foto-1.webp",
+     "alt": "Czarna kominiarka Himery",
+     "width": 1100,
+     "height": 1650
     },
     {
-     "src": "/media/kominiarka-biala.webp",
-     "alt": "Kominiarka Himery, biała",
-     "width": 1024,
-     "height": 1272
+     "src": "/media/kominiarka-foto-2.webp",
+     "alt": "Biała kominiarka Himery, logo przy ustach",
+     "width": 1100,
+     "height": 1650
     },
     {
-     "src": "/media/kominiarka-1-przod.webp",
-     "alt": "Kominiarka Himery na Himerze",
-     "width": 1400,
-     "height": 1400
+     "src": "/media/kominiarka-foto-3.webp",
+     "alt": "Czarna kominiarka Himery, bok",
+     "width": 1100,
+     "height": 1650
+    },
+    {
+     "src": "/media/kominiarka-foto-4.webp",
+     "alt": "Biała kominiarka Himery",
+     "width": 1100,
+     "height": 1650
     }
    ],
    "showcase": "/media/kominiarka-czarna.webp",
@@ -143,22 +155,28 @@
    "description": "<p>Tworzona po to, by się z nią obnosić. Sama flaga 60×50 cm, bez kija, tunel z lewej strony 22 mm. Trwały i lekki materiał.</p>",
    "images": [
     {
-     "src": "/media/flaga-1-przod.webp",
-     "alt": "Flaga Himery, przód",
-     "width": 1400,
-     "height": 1400
+     "src": "/media/flaga-foto-1.webp",
+     "alt": "Flaga Himery na kiju",
+     "width": 1100,
+     "height": 1650
     },
     {
-     "src": "/media/flaga-2-kadr.webp",
-     "alt": "Flaga Himery na wietrze",
-     "width": 1400,
-     "height": 1400
+     "src": "/media/flaga-foto-2.webp",
+     "alt": "Flaga Himery, logo z bliska",
+     "width": 1100,
+     "height": 1650
     },
     {
-     "src": "/media/flaga.webp",
-     "alt": "Flaga Himery w akcji",
-     "width": 1694,
-     "height": 954
+     "src": "/media/flaga-foto-3.webp",
+     "alt": "Flaga Himery na ramieniu",
+     "width": 1100,
+     "height": 1650
+    },
+    {
+     "src": "/media/flaga-foto-4.webp",
+     "alt": "Flaga Himery, tył",
+     "width": 1100,
+     "height": 1650
     }
    ],
    "showcase": "/media/flaga-showcase.webp",
@@ -166,10 +184,6 @@
    "variants": [
     {
      "title": "Czarna",
-     "available": true
-    },
-    {
-     "title": "Biała",
      "available": true
     }
    ],

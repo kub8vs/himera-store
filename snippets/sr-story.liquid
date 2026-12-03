@@ -1,6 +1,7 @@
 {%- comment -%}
   The story under a picked product: three rows, slogan + text on one side, photo on the other, alternating.
   Text and photos come from the showroom block (story_N_*); a missing photo falls back to the product's photos.
+  Portrait photos (a real photo shoot, not a cut-out) fill the whole tile (sr__rowimg--photo).
 {%- endcomment -%}
 {%- liquid
   assign base = p.metafields.custom.showcase_image.value | default: p.featured_image
@@ -23,6 +24,10 @@
           assign im = base
         endif
       endif
+      assign photo = false
+      if im.aspect_ratio and im.aspect_ratio < 0.9
+        assign photo = true
+      endif
     -%}
     {%- if t != blank or x != blank -%}
       <section class="sr__row{% if i == 2 %} sr__row--flip{% endif %}" data-sr-row>
@@ -32,7 +37,7 @@
           {%- if t != blank -%}<h3 class="sr__rowh">{{ t }}</h3>{%- endif -%}
           {%- if x != blank -%}<p class="sr__rowp">{{ x }}</p>{%- endif -%}
         </div>
-        <figure class="sr__rowimg" data-sr-tilt><span class="sr__rowin">{{ im | image_url: width: 1400 | image_tag: loading: 'lazy', alt: t | default: p.title }}</span><i class="sr__spot" aria-hidden="true"></i></figure>
+        <figure class="sr__rowimg{% if photo %} sr__rowimg--photo{% endif %}" data-sr-tilt><span class="sr__rowin">{{ im | image_url: width: 1400 | image_tag: loading: 'lazy', alt: t | default: p.title }}</span><i class="sr__spot" aria-hidden="true"></i></figure>
       </section>
     {%- endif -%}
   {%- endfor -%}

@@ -32,7 +32,8 @@ const lookup = (obj, key) => key.split('.').reduce((o, k) => (o == null ? o : o[
 
 // ---------- products / collections ----------
 const img = (src, alt) => (src ? { src, alt, width: 1200, height: 1200 } : null);
-const products = data.products.map((p) => {
+const products = data.products.map((p0) => {
+  const p = { ...p0, images: p0.images.map((m) => ({ ...m, aspect_ratio: m.width && m.height ? m.width / m.height : 1 })) };
   const vlist = p.variants && p.variants.length
     ? p.variants.map((v, k) => ({
       id: p.id * 10 + k, title: v.title, option1: v.title, available: v.available !== false, price: v.price || p.price,
