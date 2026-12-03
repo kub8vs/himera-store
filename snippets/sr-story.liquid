@@ -5,6 +5,26 @@
 {%- endcomment -%}
 {%- liquid
   assign base = p.metafields.custom.showcase_image.value | default: p.featured_image
+  comment
+    Colour photos: a product photo whose alt text or file name says czarna/black or biała/biala/white
+    belongs to that colour. With photos of both colours, each row shows the photo of the picked colour.
+  endcomment
+  assign dark_list = ''
+  assign light_list = ''
+  for m in p.images
+    assign key = m.alt | append: ' ' | append: m.src | downcase
+    if key contains 'biał' or key contains 'bial' or key contains 'white'
+      assign light_list = light_list | append: forloop.index0 | append: ','
+    elsif key contains 'czarn' or key contains 'black'
+      assign dark_list = dark_list | append: forloop.index0 | append: ','
+    endif
+  endfor
+  assign dark_ix = dark_list | split: ','
+  assign light_ix = light_list | split: ','
+  assign by_tone = false
+  if dark_list != '' and light_list != ''
+    assign by_tone = true
+  endif
 -%}
 <div class="sr__story" data-sr-story="{{ idx }}">
   {%- for i in (1..3) -%}
@@ -15,6 +35,15 @@
       assign t = b.settings[tk]
       assign x = b.settings[xk]
       assign im = b.settings[ik]
+      assign im_light = nil
+      if im == blank and by_tone
+        assign j = i | minus: 1 | modulo: dark_ix.size
+        assign jj = dark_ix[j] | plus: 0
+        assign im = p.images[jj]
+        assign j = i | minus: 1 | modulo: light_ix.size
+        assign jj = light_ix[j] | plus: 0
+        assign im_light = p.images[jj]
+      endif
       if im == blank
         assign n = p.images.size
         if n > 0
@@ -37,7 +66,14 @@
           {%- if t != blank -%}<h3 class="sr__rowh">{{ t }}</h3>{%- endif -%}
           {%- if x != blank -%}<p class="sr__rowp">{{ x }}</p>{%- endif -%}
         </div>
-        <figure class="sr__rowimg{% if photo %} sr__rowimg--photo{% endif %}" data-sr-tilt><span class="sr__rowin">{{ im | image_url: width: 1400 | image_tag: loading: 'lazy', alt: t | default: p.title }}</span><i class="sr__spot" aria-hidden="true"></i></figure>
+        <figure class="sr__rowimg{% if photo %} sr__rowimg--photo{% endif %}" data-sr-tilt><span class="sr__rowin">
+          {%- if im_light -%}
+            {{ im | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'sr__ph sr__ph--dark', alt: im.alt | default: t }}
+            {{ im_light | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'sr__ph sr__ph--light', alt: im_light.alt | default: t }}
+          {%- else -%}
+            {{ im | image_url: width: 1400 | image_tag: loading: 'lazy', alt: t | default: p.title }}
+          {%- endif -%}
+        </span><i class="sr__spot" aria-hidden="true"></i></figure>
       </section>
     {%- endif -%}
   {%- endfor -%}

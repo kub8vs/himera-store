@@ -101,26 +101,38 @@
    "description": "<p>Kominiarka z logo Himery, ta sama, którą widzisz na nagraniach. Lekki, oddychający materiał, haft na wysokości ust.</p>",
    "images": [
     {
-     "src": "/media/kominiarka-foto-1.webp",
+     "src": "/media/kominiarka-czarna-foto-1.webp",
      "alt": "Czarna kominiarka Himery",
      "width": 1100,
      "height": 1650
     },
     {
-     "src": "/media/kominiarka-foto-2.webp",
+     "src": "/media/kominiarka-czarna-foto-2.webp",
+     "alt": "Czarna kominiarka Himery, logo przy ustach",
+     "width": 1100,
+     "height": 1650
+    },
+    {
+     "src": "/media/kominiarka-czarna-foto-3.webp",
+     "alt": "Czarna kominiarka Himery, napis z boku",
+     "width": 1100,
+     "height": 1650
+    },
+    {
+     "src": "/media/kominiarka-biala-foto-1.webp",
+     "alt": "Biała kominiarka Himery",
+     "width": 1100,
+     "height": 1650
+    },
+    {
+     "src": "/media/kominiarka-biala-foto-2.webp",
      "alt": "Biała kominiarka Himery, logo przy ustach",
      "width": 1100,
      "height": 1650
     },
     {
-     "src": "/media/kominiarka-foto-3.webp",
-     "alt": "Czarna kominiarka Himery, bok",
-     "width": 1100,
-     "height": 1650
-    },
-    {
-     "src": "/media/kominiarka-foto-4.webp",
-     "alt": "Biała kominiarka Himery",
+     "src": "/media/kominiarka-biala-foto-3.webp",
+     "alt": "Biała kominiarka Himery na Himerze",
      "width": 1100,
      "height": 1650
     }

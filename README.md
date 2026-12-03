@@ -41,6 +41,7 @@ Motyw najpierw wgrywamy jako nieopublikowany i sprawdzamy w „Podglądzie”. P
    - `custom.material` i `custom.size` (Tekst jednowierszowy): „Materiał” i „Rozmiar” w szczegółach produktu.
    Kominiarka i naklejka z logo mają opcję **Kolor** z wariantami **Czarna** i **Biała**, a każdy wariant własne zdjęcie (najlepiej na przezroczystym tle). Koszulka i flaga są **tylko czarne** (jeden wariant „Czarna”, bez białego). Pierwszy wariant (Czarna) jest wybrany na start.
    Zdjęcia z sesji (pionowe) dodaj do produktu w kolejności z folderu: pierwsze trzy pokazują się w trzech wierszach pod wybranym produktem i wypełniają cały kafel.
+   Zdjęcia w kolorach: jeśli nazwa pliku albo tekst alternatywny zdjęcia zawiera „czarna” albo „biala/biała”, wiersze pokazują zdjęcia wybranego koloru (np. `kominiarka-czarna-1.jpg`, `kominiarka-biala-1.jpg`). Po kliknięciu „Biała” pod produktem są zdjęcia białej kominiarki, po „Czarna” czarnej.
 2. **Sklep online → Strony**: dodaj stronę „O Himerze” (szablon `page.o-himerze`, adres `o-himerze`) i „FAQ” (szablon `page.faq`, adres `faq`). Odpowiedzi w FAQ (dostawa, zwroty) potwierdza Bruno i edytuje w „Dostosuj”.
 3. **Nawigacja**: menu `main-menu` (Strona główna, Produkty), menu `main-menu-right` (O Himerze, FAQ) i `footer`. Logo w nagłówku jest pośrodku, lewe menu po lewej, prawe po prawej.
 4. **Ustawienia → Konta klientów**: włącz konta, żeby w prawym górnym rogu działało logowanie (ikonka obok koszyka).
