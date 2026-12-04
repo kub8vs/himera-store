@@ -12,7 +12,7 @@
     "settings": [
       { "type": "image_picker", "id": "logo", "label": "Logo (białe, przezroczyste tło)" },
       { "type": "range", "id": "logo_width", "label": "Szerokość logo w nagłówku", "min": 32, "max": 120, "step": 2, "unit": "px", "default": 54 },
-      { "type": "text", "id": "announcement", "label": "Pasek informacji", "default": "Darmowa dostawa od 70 zł" },
+      { "type": "text", "id": "announcement", "label": "Pasek informacji", "default": "Darmowa dostawa od 150 zł" },
       { "type": "url", "id": "instagram_url", "label": "Instagram", "default": "https://www.instagram.com/x.himera/" },
       { "type": "url", "id": "youtube_url", "label": "YouTube", "default": "https://www.youtube.com/@brunowaty" }
     ]
