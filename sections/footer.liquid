@@ -1,4 +1,19 @@
-{%- assign menu = linklists[section.settings.menu] -%}
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign use_menu = false
+  if section.settings.use_menu and menu.links.size > 0
+    assign use_menu = true
+  endif
+  assign u_terms = shop.terms_of_service.url | default: '/policies/terms-of-service'
+  assign u_priv = shop.privacy_policy.url | default: '/policies/privacy-policy'
+  assign u_ret = shop.refund_policy.url | default: '/policies/refund-policy'
+  assign u_contact = routes.root_url | append: '?view=faq'
+  if pages['contact'].id
+    assign u_contact = pages['contact'].url
+  elsif pages['kontakt'].id
+    assign u_contact = pages['kontakt'].url
+  endif
+-%}
 <footer class="ftr">
   <div class="wrap ftr__top">
     <div class="ftr__brand">
@@ -6,7 +21,11 @@
       <p>{{ section.settings.tagline }}</p>
     </div>
     <nav class="ftr__nav mono" aria-label="Informacje">
-      {%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+      {%- if use_menu -%}
+        {%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+      {%- else -%}
+        <a href="{{ u_terms }}">Regulamin</a><a href="{{ u_priv }}">Polityka prywatności</a><a href="{{ u_ret }}">Zwroty</a><a href="{{ u_contact }}">Kontakt</a>
+      {%- endif -%}
       {%- if settings.instagram_url != blank -%}<a href="{{ settings.instagram_url }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
       {%- if settings.youtube_url != blank -%}<a href="{{ settings.youtube_url }}" target="_blank" rel="noopener">YouTube</a>{%- endif -%}
     </nav>
@@ -21,6 +40,7 @@
 {
   "name": "Stopka",
   "settings": [
+    { "type": "checkbox", "id": "use_menu", "label": "Użyj menu ze sklepu", "info": "Wyłączone: Regulamin, Polityka prywatności, Zwroty, Kontakt (strony zasad sklepu).", "default": false },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
     { "type": "text", "id": "tagline", "label": "Hasło", "default": "Jesteśmy ruchem, a ty jego częścią." }
   ]

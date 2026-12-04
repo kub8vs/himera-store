@@ -4,5 +4,5 @@
   <img src="{{ hm | split: ',' | first }}" alt="{{ alt | escape }}" loading="lazy" width="{{ width }}" height="{{ width }}">
 {%- else -%}
   {%- assign img = p.metafields.custom.showcase_image.value | default: p.featured_image -%}
-  {{ img | image_url: width: width | image_tag: loading: 'lazy', alt: alt | default: '' }}
+  {%- if img != blank -%}{{ img | image_url: width: width | image_tag: loading: 'lazy', alt: alt | default: '' }}{%- endif -%}
 {%- endif -%}

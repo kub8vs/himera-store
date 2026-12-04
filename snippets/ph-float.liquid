@@ -1,4 +1,7 @@
-{%- comment -%} One product flying around the intro word (hero-himera). {%- endcomment -%}
+{%- comment -%} One product flying around the intro word (hero-himera). Nothing when the product has no picture at all. {%- endcomment -%}
+{%- capture hm -%}{% render 'hm-media', p: product, kind: 'show' %}{%- endcapture -%}
+{%- assign img0 = product.metafields.custom.showcase_image.value | default: product.featured_image -%}
+{%- if hm != blank or img0 != blank -%}
         {%- assign img = product.metafields.custom.showcase_image.value | default: product.featured_image -%}
         <a class="ph__float ph__float--{{ i | plus: 1 }}" href="{{ product.url }}" data-ph-float data-depth="{{ '1.2,-0.9,0.8,-1.3,0.6,-0.6' | split: ',' | slice: i | first }}" style="--n: {{ i }}">
           <span class="ph__in">
@@ -14,3 +17,4 @@
             </span>
           </span>
         </a>
+{%- endif -%}

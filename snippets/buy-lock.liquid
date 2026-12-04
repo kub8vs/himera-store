@@ -1,0 +1,6 @@
+{%- comment -%} Ordering is closed (Ustawienia motywu → Sprzedaż): a padlocked button instead of „Dodaj do koszyka” / „Kup teraz”. Clicking only shows a note. {%- endcomment -%}
+<button type="button" class="btn btn--bone btn--locked{% if class %} {{ class }}{% endif %}" data-locked-btn aria-disabled="true">
+  <svg class="icon icon-lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+  <span>{{ settings.locked_label | default: 'Zamawianie wkrótce' }}</span>
+</button>
+{%- if settings.locked_note != blank -%}<p class="mono buy-lock__note"><i aria-hidden="true"></i>{{ settings.locked_note }}</p>{%- endif -%}

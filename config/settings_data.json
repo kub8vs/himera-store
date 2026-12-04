@@ -1,5 +1,8 @@
 {
   "current": {
+    "orders_locked": true,
+    "locked_label": "Zamawianie wkrótce",
+    "locked_note": "Drop startuje wkrótce. Zamówienia ruszą razem z nim.",
     "logo_width": 54,
     "announcement": "Darmowa dostawa od 150 zł",
     "instagram_url": "https://www.instagram.com/x.himera/",
@@ -13,6 +16,9 @@
   },
   "presets": {
     "Default": {
+      "orders_locked": true,
+      "locked_label": "Zamawianie wkrótce",
+      "locked_note": "Drop startuje wkrótce. Zamówienia ruszą razem z nim.",
       "logo_width": 54,
       "announcement": "Darmowa dostawa od 150 zł",
       "instagram_url": "https://www.instagram.com/x.himera/",

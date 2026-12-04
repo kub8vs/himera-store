@@ -62,7 +62,7 @@
           <button type="button" data-qty-plus aria-label="Więcej">+</button>
         </div>
         {%- if product.available -%}
-          <button class="btn btn--bone pdp__add" type="submit" data-add data-title="{{ pt | escape }}" data-price="{{ product.price }}" data-url="{{ product.url }}" data-img="{{ product.featured_image | image_url: width: 300 }}">{{ 'products.add_to_cart' | t }}{% render 'icon-arrow' %}</button>
+          {%- if settings.orders_locked -%}{% render 'buy-lock', class: 'pdp__add' %}{%- else -%}<button class="btn btn--bone pdp__add" type="submit" data-add data-title="{{ pt | escape }}" data-price="{{ product.price }}" data-url="{{ product.url }}" data-img="{{ product.featured_image | image_url: width: 300 }}">{{ 'products.add_to_cart' | t }}{% render 'icon-arrow' %}</button>{%- endif -%}
         {%- else -%}
           <span class="btn btn--off pdp__add" aria-disabled="true">{{ 'products.sold_out' | t }}</span>
         {%- endif -%}

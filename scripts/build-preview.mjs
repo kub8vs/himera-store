@@ -92,7 +92,7 @@ const globals = {
 };
 
 // ---------- liquid engine ----------
-const engine = new Liquid({ root: [path.join(ROOT, 'snippets')], partials: path.join(ROOT, 'snippets'), extname: '.liquid', strictFilters: false, strictVariables: false, outputEscape: undefined, jsTruthy: false });
+const engine = new Liquid({ root: [path.join(ROOT, 'snippets')], partials: path.join(ROOT, 'snippets'), extname: '.liquid', strictFilters: false, strictVariables: false, outputEscape: undefined, jsTruthy: false, globals });
 
 const raw = (name, wrap) => engine.registerTag(name, class extends Tag {
   constructor(token, remain, liquid) {

@@ -96,12 +96,16 @@
           {%- if size != blank -%}<div><dt class="mono">Rozmiar</dt><dd>{{ size }}</dd></div>{%- endif -%}
         </dl>
       {%- endif -%}
+      {%- if settings.orders_locked -%}
+        <div class="sr__buy sr__buy--locked">{% render 'buy-lock' %}</div>
+      {%- else -%}
       <div class="sr__buy">
         <button class="btn btn--bone" type="submit" data-add data-sr-add data-title="{{ pt | escape }}" data-price="{{ variant.price | default: p.price }}" data-url="{{ p.url }}" data-img="{{ p.featured_image | image_url: width: 300 }}"{% unless variant.available %} disabled{% endunless %}>
           <span data-sr-addlab data-on="{{ 'products.add_to_cart' | t }}" data-off="{{ 'products.sold_out' | t }}">{% if variant.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span>
         </button>
         <button class="btn btn--line" type="submit" data-sr-now-buy{% unless variant.available %} disabled{% endunless %}>Kup teraz</button>
       </div>
+      {%- endif -%}
       <a class="sr__notify mono" href="{{ routes.root_url }}#dolacz"{% if variant.available %} hidden{% endif %} data-sr-notify>{{ 'products.notify' | t }} <span aria-hidden="true">↗</span></a>
     {%- endform -%}
   </div>

@@ -6,6 +6,7 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const T = Object.assign({ added: 'Dodano do koszyka', error: 'Coś poszło nie tak. Spróbuj ponownie.', success: 'Zapisano.', remove: 'Usuń', subtotal: 'Suma', checkout: 'Przejdź do kasy' }, window.HIMERA_T || {});
   const PREVIEW = !!window.HIMERA_PREVIEW;
+  const LOCKED = document.body.dataset.locked === 'true';
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const money = (c) => ((Number(c) || 0) / 100).toFixed(2).replace('.', ',') + ' zł';
 
@@ -642,14 +643,12 @@
         $('[data-sr-optname]', it).textContent = sw.dataset.name;
         $('[data-sr-price]', it).textContent = sw.dataset.price;
         const ok = sw.dataset.available === 'true';
-        add.disabled = !ok; buyNow.disabled = !ok;
-        addLab.textContent = ok ? addLab.dataset.on : addLab.dataset.off;
-        notify.hidden = ok;
+        if (add) { add.disabled = !ok; buyNow.disabled = !ok; addLab.textContent = ok ? addLab.dataset.on : addLab.dataset.off; notify.hidden = ok; }
         swapImg(k, sw.dataset.img);
         setTone(sw.dataset.tone === 'light');
       }));
       // "Kup teraz": add, then straight to checkout
-      buyNow.addEventListener('click', (e) => {
+      if (buyNow) buyNow.addEventListener('click', (e) => {
         e.preventDefault();
         const form = buyNow.form;
         form.requestSubmit(add);
@@ -774,9 +773,23 @@
   const setCount = (c) => $$('[data-cart-count]').forEach((el) => { el.textContent = c > 0 ? c : ''; });
   if (PREVIEW) setCount(readPreview().reduce((s, i) => s + i.qty, 0));
 
+  // drop not open yet: buttons carry a padlock, any old cart is emptied, nothing can be ordered
+  if (LOCKED) {
+    const note = document.body.dataset.lockedNote || 'Zamawianie wkrótce';
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-locked-btn]');
+      if (!b) return;
+      e.preventDefault();
+      b.classList.remove('is-shake'); void b.offsetWidth; b.classList.add('is-shake');
+      toast(note);
+    });
+    if (PREVIEW) { try { localStorage.removeItem(KEY); } catch (e) { /* storage off */ } setCount(0); }
+    else fetch('/cart.js').then((r) => r.json()).then((c) => { if (c.item_count > 0) return fetch('/cart/clear.js', { method: 'POST' }).then(() => { setCount(0); if (document.body.classList.contains('tpl-cart')) location.reload(); }); }).catch(() => {});
+  }
   $$('form[data-type="add"]').forEach((form) => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (LOCKED) return toast(document.body.dataset.lockedNote || 'Zamawianie wkrótce');
       const btn = $('[data-add]', form);
       const fd = new FormData(form);
       const qty = Math.max(1, +fd.get('quantity') || 1);

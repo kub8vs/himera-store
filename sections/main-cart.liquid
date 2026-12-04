@@ -39,7 +39,11 @@
         <p class="mono">{{ 'cart.taxes' | t }}</p>
         <label class="cartp__code"><span class="mono">{{ 'cart.discount' | t }}</span><input type="text" name="discount" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KOD"></label>
         <button class="cartp__upd" type="submit" name="update" data-cart-update>{{ 'cart.update' | t }}</button>
-        <button class="btn btn--bone" type="submit" name="checkout">{{ 'cart.checkout' | t }}{% render 'icon-arrow' %}</button>
+        {%- if settings.orders_locked -%}
+          {% render 'buy-lock' %}
+        {%- else -%}
+          <button class="btn btn--bone" type="submit" name="checkout">{{ 'cart.checkout' | t }}{% render 'icon-arrow' %}</button>
+        {%- endif -%}
       </div>
     </form>
   {%- else -%}

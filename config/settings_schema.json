@@ -8,6 +8,30 @@
     "theme_support_url": "https://github.com/kub8vs/himera-store"
   },
   {
+    "name": "Sprzedaż",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "orders_locked",
+        "label": "Zamówienia zablokowane (drop wkrótce)",
+        "info": "Włączone: sklep można przeglądać, ale przyciski kupowania mają kłódkę, koszyk jest czyszczony, a do kasy nie da się przejść. Odznacz w dniu startu dropu.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "locked_label",
+        "label": "Napis na przycisku z kłódką",
+        "default": "Zamawianie wkrótce"
+      },
+      {
+        "type": "text",
+        "id": "locked_note",
+        "label": "Komunikat po kliknięciu",
+        "default": "Drop startuje wkrótce. Zamówienia ruszą razem z nim."
+      }
+    ]
+  },
+  {
     "name": "Marka",
     "settings": [
       {

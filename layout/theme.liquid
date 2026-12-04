@@ -34,7 +34,7 @@
     assign tpl = 'page'
   endif
 -%}
-<body class="tpl-{{ tpl }}" data-eggs="{{ settings.easter_eggs }}" data-away-title="{{ settings.away_title | escape }}">
+<body class="tpl-{{ tpl }}" data-locked="{% if settings.orders_locked %}true{% else %}false{% endif %}" data-locked-note="{{ settings.locked_note | default: settings.locked_label | escape }}" data-eggs="{{ settings.easter_eggs }}" data-away-title="{{ settings.away_title | escape }}">
   <a class="skip-link" href="#main">{{ 'general.skip_to_content' | t }}</a>
   <div class="grain" aria-hidden="true"></div>
   <div class="top{% if tpl == 'index' %} top--intro{% endif %}" data-top>
