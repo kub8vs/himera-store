@@ -157,7 +157,7 @@
   },
   {
    "id": 1,
-   "handle": "kominiarka-himery",
+   "handle": "wkrotce-dostepne",
    "title": "Kominiarka Himery",
    "code": "HMR-01",
    "type": "Akcesoria",
@@ -283,7 +283,7 @@
   },
   {
    "id": 3,
-   "handle": "naklejka-logo-himery",
+   "handle": "naklejka-na-samochod-logo-himery-1",
    "title": "Naklejka na samochód — logo Himery",
    "code": "HMR-03",
    "type": "Naklejki",
@@ -351,7 +351,7 @@
   },
   {
    "id": 5,
-   "handle": "naklejka-napis-biala",
+   "handle": "naklejka",
    "title": "Naklejka na samochód — napis",
    "code": "HMR-05",
    "type": "Naklejki",
@@ -397,8 +397,8 @@
    "title": "Top 3",
    "handles": [
     "koszulka-himery",
-    "kominiarka-himery",
-    "naklejka-logo-himery"
+    "wkrotce-dostepne",
+    "naklejka-na-samochod-logo-himery-1"
    ]
   },
   {
@@ -406,8 +406,8 @@
    "title": "Latające na wejściu",
    "handles": [
     "flaga-himery",
-    "naklejka-logo-himery",
-    "naklejka-napis-biala",
+    "naklejka-na-samochod-logo-himery-1",
+    "naklejka",
     "koszulka-himery"
    ]
   }

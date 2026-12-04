@@ -15,15 +15,32 @@
       <span class="gate__plat"><i class="sr__rim"></i><i class="sr__leds"></i></span>
       <span class="gate__cone"></span>
       <span class="gate__fan">
-        {%- for block in section.blocks -%}
-          {%- assign p = block.settings.product -%}
-          {%- if p != blank -%}
-            {%- assign img = p.metafields.custom.showcase_image.value | default: p.featured_image -%}
-            <span class="gate__card" style="--n:{{ forloop.index0 }};--of:{{ forloop.length }}" {{ block.shopify_attributes }}>
-              <span class="gate__float">{{ img | image_url: width: 700 | image_tag: loading: 'lazy', alt: '' }}</span>
+        {%- liquid
+          assign gate_n = 0
+          for block in section.blocks
+            if block.settings.product != blank
+              assign gate_n = gate_n | plus: 1
+            endif
+          endfor
+        -%}
+        {%- if gate_n > 0 -%}
+          {%- assign i = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign p = block.settings.product -%}
+            {%- if p != blank -%}
+              <span class="gate__card" style="--n:{{ i }};--of:{{ gate_n }}" {{ block.shopify_attributes }}>
+                <span class="gate__float">{% render 'hm-img', p: p, width: 700 %}</span>
+              </span>
+              {%- assign i = i | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for p in collections.all.products limit: 3 -%}
+            <span class="gate__card" style="--n:{{ forloop.index0 }};--of:{{ forloop.length }}">
+              <span class="gate__float">{% render 'hm-img', p: p, width: 700 %}</span>
             </span>
-          {%- endif -%}
-        {%- endfor -%}
+          {%- endfor -%}
+        {%- endif -%}
       </span>
       <span class="gate__floor"></span>
     </span>

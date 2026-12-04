@@ -1,0 +1,109 @@
+{%- comment -%}
+  Photos from the Himera photo shoot, shipped with the theme (assets/hm-*.webp), so the shop looks right
+  before anyone uploads photos to the products. Picks the set by the product's name (koszulka, kominiarka,
+  flaga, naklejka napis / logo czarna / logo biała) and prints a comma-separated list of asset URLs.
+  kind: show (cut-out for the showroom), show_light (white variant cut-out), rows (3 story photos),
+  rows_light (3 story photos of the white variant), gal (gallery strips).
+  Prints nothing when "Zdjęcia z sesji z motywu" is off or the product is not recognised:
+  then the product's own photos from Shopify are used.
+  Usage: {%- capture hm -%}{% render 'hm-media', p: product, kind: 'show' %}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign raw = p.title | append: ' ' | append: p.handle
+  assign t = raw | downcase
+  assign key = ''
+  if settings.hm_bundled == false
+    assign key = ''
+  elsif t contains 'koszul'
+    assign key = 'koszulka'
+  elsif t contains 'kominiar'
+    assign key = 'kominiarka'
+  elsif t contains 'flag'
+    assign key = 'flaga'
+  elsif t contains 'naklej' or t contains 'sticker' or t contains 'wlep'
+    if t contains 'napis'
+      assign key = 'napis'
+    elsif t contains 'biał' or t contains 'bial' or raw contains 'BIAŁ' or t contains 'white'
+      assign key = 'nak-b'
+    elsif t contains 'czarn' or raw contains 'CZARN' or t contains 'black'
+      assign key = 'nak-c'
+    else
+      assign key = 'nak'
+    endif
+  endif
+
+  assign list = ''
+  case key
+    when 'koszulka'
+      case kind
+        when 'show'
+          assign list = 'koszulka-tyl'
+        when 'rows'
+          assign list = 'koszulka-foto-1,koszulka-foto-2,koszulka-foto-3'
+        when 'gal'
+          assign list = 'koszulka-foto-1,koszulka-foto-2,koszulka-foto-3,koszulka-foto-4,koszulka-gal-1,koszulka-gal-2-2,koszulka-gal-3,koszulka-gal-6,koszulka-gal-7,koszulka-gal-8,koszulka-gal-9,koszulka-gal-10,koszulka-gal-12,koszulka-gal-13,koszulka-gal-14'
+      endcase
+    when 'kominiarka'
+      case kind
+        when 'show'
+          assign list = 'kominiarka-czarna'
+        when 'show_light'
+          assign list = 'kominiarka-biala'
+        when 'rows'
+          assign list = 'kominiarka-czarna-foto-1,kominiarka-czarna-foto-2,kominiarka-czarna-foto-3'
+        when 'rows_light'
+          assign list = 'kominiarka-biala-foto-1,kominiarka-biala-foto-2,kominiarka-biala-foto-3'
+        when 'gal'
+          assign list = 'kominiarka-czarna-foto-1,kominiarka-biala-foto-1,kominiarka-czarna-foto-2,kominiarka-biala-foto-2,kominiarka-czarna-foto-3,kominiarka-biala-foto-3,kominiarka-biala-gal-4,kominiarka-biala-gal-5'
+      endcase
+    when 'flaga'
+      case kind
+        when 'show'
+          assign list = 'flaga-showcase'
+        when 'rows'
+          assign list = 'flaga-foto-1,flaga-foto-2,flaga-foto-3'
+        when 'gal'
+          assign list = 'flaga-foto-1,flaga-foto-2,flaga-foto-3,flaga-foto-4'
+      endcase
+    when 'napis'
+      case kind
+        when 'show'
+          assign list = 'sticker-napis'
+        when 'rows'
+          assign list = 'naklejka-napis-1-przod,naklejka-napis-3-na-aucie,naklejka-napis-2-kadr'
+      endcase
+    when 'nak-b'
+      case kind
+        when 'show'
+          assign list = 'sticker-logo-biala'
+        when 'rows'
+          assign list = 'naklejka-biala-1-przod,naklejka-biala-3-na-aucie,naklejka-biala-2-kadr'
+      endcase
+    when 'nak-c'
+      case kind
+        when 'show'
+          assign list = 'sticker-logo-czarna'
+        when 'rows'
+          assign list = 'naklejka-czarna-1-przod,naklejka-czarna-3-na-aucie,naklejka-czarna-2-kadr'
+      endcase
+    when 'nak'
+      case kind
+        when 'show'
+          assign list = 'sticker-logo-czarna'
+        when 'show_light'
+          assign list = 'sticker-logo-biala'
+        when 'rows'
+          assign list = 'naklejka-czarna-1-przod,naklejka-czarna-3-na-aucie,naklejka-czarna-2-kadr'
+        when 'rows_light'
+          assign list = 'naklejka-biala-1-przod,naklejka-biala-3-na-aucie,naklejka-biala-2-kadr'
+      endcase
+  endcase
+  assign names = list | split: ','
+  for n in names
+    assign f = 'hm-' | append: n | append: '.webp'
+    unless forloop.first
+      echo ','
+    endunless
+    echo f | asset_url
+  endfor
+-%}

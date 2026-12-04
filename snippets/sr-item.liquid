@@ -6,10 +6,22 @@
   assign variant = p.variants.first
   assign mat = p.metafields.custom.material.value
   assign size = p.metafields.custom.size.value
+  capture base_url
+    echo base | image_url: width: 1200
+  endcapture
+  capture hm_show
+    render 'hm-media', p: p, kind: 'show'
+  endcapture
+  capture hm_light
+    render 'hm-media', p: p, kind: 'show_light'
+  endcapture
+  if hm_show != blank
+    assign base_url = hm_show | split: ',' | first
+  endif
   assign num = idx | plus: 1 | prepend: '0' | slice: -2, 2
   assign tot = total | prepend: '0' | slice: -2, 2
 -%}
-<article class="sr__item" data-sr-item="{{ idx }}" data-handle="{{ p.handle }}" data-code="{{ code | escape }}" data-title="{{ p.title | escape }}" data-short="{{ short | escape }}" data-heading="{{ heading | default: p.title | escape }}" data-img="{{ base | image_url: width: 1200 }}">
+<article class="sr__item" data-sr-item="{{ idx }}" data-handle="{{ p.handle }}" data-code="{{ code | escape }}" data-title="{{ p.title | escape }}" data-short="{{ short | escape }}" data-heading="{{ heading | default: p.title | escape }}" data-img="{{ base_url }}">
   <div class="sr__info">
     <span class="mono sr__meta">{{ num }} / {{ tot }}{% if mat != blank %} — {{ mat }}{% endif %}{% if size != blank %} · {{ size }}{% endif %}</span>
     <h2 class="sr__name" data-sr-split>{{ p.title }}</h2>
@@ -42,8 +54,17 @@
                   assign tone = 'light'
                 endif
                 assign vimg = v.metafields.custom.showcase_image.value | default: base
+                capture vimg_url
+                  echo vimg | image_url: width: 1200
+                endcapture
+                if hm_show != blank
+                  assign vimg_url = hm_show | split: ',' | first
+                  if tone == 'light' and hm_light != blank
+                    assign vimg_url = hm_light | split: ',' | first
+                  endif
+                endif
               -%}
-              <button type="button" class="sr__sw sr__sw--{{ tone }}" role="radio" aria-checked="{% if v.id == variant.id %}true{% else %}false{% endif %}" data-sr-var="{{ v.id }}" data-tone="{{ tone }}" data-name="{{ v.title | escape }}" data-price="{{ v.price | money | escape }}" data-available="{{ v.available }}" data-img="{{ vimg | image_url: width: 1200 }}">
+              <button type="button" class="sr__sw sr__sw--{{ tone }}" role="radio" aria-checked="{% if v.id == variant.id %}true{% else %}false{% endif %}" data-sr-var="{{ v.id }}" data-tone="{{ tone }}" data-name="{{ v.title | escape }}" data-price="{{ v.price | money | escape }}" data-available="{{ v.available }}" data-img="{{ vimg_url }}">
                 <i aria-hidden="true"></i><span>{{ v.title }}</span>{%- unless v.available -%}<em class="mono">{{ 'products.sold_out' | t }}</em>{%- endunless -%}
               </button>
             {%- endfor -%}

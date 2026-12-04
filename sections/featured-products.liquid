@@ -18,7 +18,7 @@
         <span class="feat__rank">{{ forloop.index | prepend: '0' }}</span>
         <span class="feat__media">
           {%- assign show = product.metafields.custom.showcase_image.value | default: product.featured_image -%}
-          {{ show | image_url: width: 900 | image_tag: loading: 'lazy', alt: product.title, width: 900, height: 900 }}
+          {% render 'hm-img', p: product, width: 900, alt: product.title %}
         </span>
         <span class="feat__meta">
           <span class="mono">{{ product.metafields.custom.code.value | default: product.type }}</span>

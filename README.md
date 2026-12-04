@@ -32,6 +32,12 @@ Opcja B, z GitHuba: **Sklep online → Motywy → Dodaj motyw → Połącz z Git
 
 Motyw najpierw wgrywamy jako nieopublikowany i sprawdzamy w „Podglądzie”. Publikacja dopiero po akceptacji klienta.
 
+### Zdjęcia z sesji w motywie
+
+Zdjęcia z sesji (wycięte produkty do showroomu, 3 zdjęcia pod produktem, galeria) są w motywie jako `assets/hm-*.webp`, więc sklep wygląda dobrze od razu, bez wgrywania zdjęć do produktów. Snippet `hm-media` dobiera zestaw po nazwie produktu (koszulka, kominiarka, flaga, naklejka napis / logo czarna / logo biała). Wyłącza się to w **Ustawienia motywu → Marka → Zdjęcia z sesji z motywu**; wtedy motyw bierze zdjęcia z produktów w Shopify.
+
+Szablony wskazują prawdziwe produkty sklepu himeradrop.com: `wkrotce-dostepne` (kominiarka), `naklejka-na-samochod-logo-himery-1` (czarna), `naklejka-na-samochod-logo-himery` (biała), `naklejka` (napis), `flaga-himery`, `koszulka-himery` (pojawi się, gdy koszulka zostanie dodana).
+
 ### Po wgraniu (raz)
 
 1. **Ustawienia → Dane niestandardowe → Produkty**, dodaj pola:

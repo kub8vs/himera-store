@@ -1,0 +1,8 @@
+{%- comment -%} A product's cut-out image: the theme's photo-shoot cut-out when there is one (hm-media), otherwise custom.showcase_image or the main photo. {%- endcomment -%}
+{%- capture hm -%}{% render 'hm-media', p: p, kind: 'show' %}{%- endcapture -%}
+{%- if hm != blank -%}
+  <img src="{{ hm | split: ',' | first }}" alt="{{ alt | escape }}" loading="lazy" width="{{ width }}" height="{{ width }}">
+{%- else -%}
+  {%- assign img = p.metafields.custom.showcase_image.value | default: p.featured_image -%}
+  {{ img | image_url: width: width | image_tag: loading: 'lazy', alt: alt | default: '' }}
+{%- endif -%}

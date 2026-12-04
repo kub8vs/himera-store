@@ -9,6 +9,8 @@
     <div class="show__ring show__ring--sm"><i class="show__disc"></i><i class="show__led show__led--1"></i><i class="show__led show__led--2"></i><i class="show__led show__led--3"></i><i class="show__scan"></i></div>
     <div class="show__cone"></div>
     {%- capture src -%}{{ img | image_url: width: 1400 }}{%- endcapture -%}
+    {%- capture hm -%}{% render 'hm-media', p: product, kind: 'show' %}{%- endcapture -%}
+    {%- if hm != blank -%}{%- assign src = hm | split: ',' | first -%}{%- endif -%}
     <div class="show__item is-on pdp__item" style="--src: url('{{ src }}')">
       <span class="show__float">
         <img src="{{ src }}" alt="" width="1200" height="1200" fetchpriority="high">

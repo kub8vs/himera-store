@@ -6,7 +6,7 @@
         "p1": {
           "type": "product",
           "settings": {
-            "product": "kominiarka-himery",
+            "product": "wkrotce-dostepne",
             "label": "Kominiarka",
             "slogans": "Logo Himery przy ustach|Ciepła i oddychająca|Jeden rozmiar, unisex",
             "story_1_title": "Anonimowość w ruchu.",
@@ -20,7 +20,7 @@
         "p2": {
           "type": "product",
           "settings": {
-            "product": "naklejka-logo-himery",
+            "product": "naklejka-na-samochod-logo-himery-1",
             "label": "Naklejki",
             "heading": "Naklejki na auto",
             "slogans": "Logo Himery na twoje auto|Odporna na myjnię i słońce|Na szybę lub karoserię",
@@ -28,8 +28,8 @@
             "story_1_text": "Logo Himery na szybie albo karoserii. Każdy na światłach wie, kto jedzie obok.",
             "story_2_title": "Rozmiar 10 × 12 cm.",
             "story_2_text": "Odporna na myjnię i słońce, więc zostaje na aucie na długo.",
-            "story_3_title": "Czarna albo biała.",
-            "story_3_text": "Czarna na jasne auta, biała na ciemne. Przyklejasz ją w kilka minut."
+            "story_3_title": "Czarna na jasne auta.",
+            "story_3_text": "Czarna folia mocno odcina się od jasnego lakieru. Przyklejasz ją w kilka minut."
           }
         },
         "p3": {
@@ -63,7 +63,7 @@
         "p4": {
           "type": "product",
           "settings": {
-            "product": "naklejka-napis-biala",
+            "product": "naklejka",
             "label": "Napis",
             "slogans": "Napis HIMERA w ostrym kroju|Biała folia samochodowa|Na szybę lub karoserię",
             "story_1_title": "Napis, który widać.",
@@ -73,12 +73,28 @@
             "story_3_title": "Do kompletu.",
             "story_3_text": "Połącz ją z naklejką z logo Himery i całe auto mówi, z kim trzymasz."
           }
+        },
+        "p2w": {
+          "type": "product",
+          "settings": {
+            "product": "naklejka-na-samochod-logo-himery",
+            "label": "Naklejka biała",
+            "heading": "Naklejka biała",
+            "slogans": "Logo Himery na twoje auto|Odporna na myjnię i słońce|Na szybę lub karoserię",
+            "story_1_title": "Twoje auto w Himerze.",
+            "story_1_text": "Logo Himery na szybie albo karoserii. Każdy na światłach wie, kto jedzie obok.",
+            "story_2_title": "Rozmiar 10 × 12 cm.",
+            "story_2_text": "Odporna na myjnię i słońce, więc zostaje na aucie na długo.",
+            "story_3_title": "Biała na ciemne auta.",
+            "story_3_text": "Biała folia mocno odcina się od ciemnego lakieru i szyby. Przyklejasz ją w kilka minut."
+          }
         }
       },
       "block_order": [
         "p0",
         "p1",
         "p2",
+        "p2w",
         "p4",
         "p3"
       ],
