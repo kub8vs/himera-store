@@ -2,6 +2,25 @@
   assign left = linklists[section.settings.menu_left]
   assign right = linklists[section.settings.menu_right]
   assign logo_w = settings.logo_width | default: 54
+  comment
+    Links: by default the fixed Himera menu (as on the preview). "O Himerze" and "FAQ" open the shop page with
+    that handle when it exists, otherwise the same layout from the home page (?view=o-himerze / ?view=faq).
+    Tick "Użyj menu ze sklepu" to use the shop's own menus instead.
+  endcomment
+  assign about_url = routes.root_url | append: '?view=o-himerze'
+  if pages['o-himerze'].id
+    assign about_url = pages['o-himerze'].url
+  endif
+  assign faq_url = routes.root_url | append: '?view=faq'
+  if pages['faq'].id
+    assign faq_url = pages['faq'].url
+  endif
+  assign fixed_l = 'Strona główna|' | append: routes.root_url | append: '^Produkty|' | append: routes.all_products_collection_url
+  assign fixed_r = 'O Himerze|' | append: about_url | append: '^FAQ|' | append: faq_url
+  assign use_menus = false
+  if section.settings.use_menus and left.links.size > 0
+    assign use_menus = true
+  endif
 -%}
 <header class="hdr" data-header>
   <div class="hdr__corner">
@@ -13,9 +32,16 @@
   </div>
 
   <nav class="hdr__nav hdr__nav--l" aria-label="Menu">
-    {%- for link in left.links -%}
-      <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span></a>
-    {%- endfor -%}
+    {%- if use_menus -%}
+      {%- for link in left.links -%}
+        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span></a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign items = fixed_l | split: '^' -%}
+      {%- for it in items -%}{%- assign bits = it | split: '|' -%}
+        <a href="{{ bits[1] }}"><span>{{ bits[0] }}</span></a>
+      {%- endfor -%}
+    {%- endif -%}
   </nav>
 
   <a class="hdr__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
@@ -28,9 +54,16 @@
   </a>
 
   <nav class="hdr__nav hdr__nav--r" aria-label="Menu">
-    {%- for link in right.links -%}
-      <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span></a>
-    {%- endfor -%}
+    {%- if use_menus -%}
+      {%- for link in right.links -%}
+        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span></a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign items = fixed_r | split: '^' -%}
+      {%- for it in items -%}{%- assign bits = it | split: '|' -%}
+        <a href="{{ bits[1] }}"><span>{{ bits[0] }}</span></a>
+      {%- endfor -%}
+    {%- endif -%}
   </nav>
 
   <div class="hdr__corner hdr__corner--r">
@@ -54,8 +87,13 @@
     <nav class="drawer__nav" aria-label="Menu główne">
       <ol class="drawer__list">
         {%- assign n = 0 -%}
-        {%- for link in left.links -%}{%- assign n = n | plus: 1 -%}<li style="--i: {{ n }}"><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}><span class="mono">0{{ n }}</span>{{ link.title }}</a></li>{%- endfor -%}
-        {%- for link in right.links -%}{%- assign n = n | plus: 1 -%}<li style="--i: {{ n }}"><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}><span class="mono">0{{ n }}</span>{{ link.title }}</a></li>{%- endfor -%}
+        {%- if use_menus -%}
+          {%- for link in left.links -%}{%- assign n = n | plus: 1 -%}<li style="--i: {{ n }}"><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}><span class="mono">0{{ n }}</span>{{ link.title }}</a></li>{%- endfor -%}
+          {%- for link in right.links -%}{%- assign n = n | plus: 1 -%}<li style="--i: {{ n }}"><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}><span class="mono">0{{ n }}</span>{{ link.title }}</a></li>{%- endfor -%}
+        {%- else -%}
+          {%- assign items = fixed_l | append: '^' | append: fixed_r | split: '^' -%}
+          {%- for it in items -%}{%- assign bits = it | split: '|' -%}{%- assign n = n | plus: 1 -%}<li style="--i: {{ n }}"><a href="{{ bits[1] }}"><span class="mono">0{{ n }}</span>{{ bits[0] }}</a></li>{%- endfor -%}
+        {%- endif -%}
       </ol>
     </nav>
     <div class="drawer__foot">
@@ -75,6 +113,7 @@
 {
   "name": "Nagłówek",
   "settings": [
+    { "type": "checkbox", "id": "use_menus", "label": "Użyj menu ze sklepu", "info": "Wyłączone: stałe menu Himery (Strona główna, Produkty | O Himerze, FAQ).", "default": false },
     { "type": "link_list", "id": "menu_left", "label": "Menu po lewej od logo", "default": "main-menu" },
     { "type": "link_list", "id": "menu_right", "label": "Menu po prawej od logo" }
   ]

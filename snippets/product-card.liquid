@@ -1,6 +1,27 @@
 {%- comment -%} Renders: {% render 'product-card', product: product, index: forloop.index %} {%- endcomment -%}
-{%- assign code = product.metafields.custom.code.value | default: product.type -%}
-{%- assign alt = product.featured_image.alt | default: product.title -%}
+{%- liquid
+  capture hm_t
+    render 'hm-text', p: product, kind: 'title'
+  endcapture
+  capture hm_c
+    render 'hm-text', p: product, kind: 'code'
+  endcapture
+  capture hm_s
+    render 'hm-text', p: product, kind: 'short'
+  endcapture
+  capture hm_m
+    render 'hm-text', p: product, kind: 'material'
+  endcapture
+  capture hm_z
+    render 'hm-text', p: product, kind: 'size'
+  endcapture
+  capture hm_d
+    render 'hm-text', p: product, kind: 'desc'
+  endcapture
+  assign pt = hm_t | default: product.title
+  assign code = product.metafields.custom.code.value | default: hm_c | default: product.type
+-%}
+{%- assign alt = product.featured_image.alt | default: pt -%}
 <article class="card{% unless product.available %} card--out{% endunless %}" data-type="{{ product.type | handleize }}">
   <a class="card__link" href="{{ product.url }}">
     <div class="card__media">
@@ -14,7 +35,7 @@
       {%- unless product.available -%}<span class="card__flag mono">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
     </div>
     <div class="card__info">
-      <h3 class="card__title">{{ product.title }}</h3>
+      <h3 class="card__title">{{ pt }}</h3>
       {% render 'price', product: product %}
     </div>
   </a>

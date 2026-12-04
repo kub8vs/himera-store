@@ -1,0 +1,16 @@
+{%- comment -%} One product flying around the intro word (hero-himera). {%- endcomment -%}
+        {%- assign img = product.metafields.custom.showcase_image.value | default: product.featured_image -%}
+        <a class="ph__float ph__float--{{ i | plus: 1 }}" href="{{ product.url }}" data-ph-float data-depth="{{ '1.2,-0.9,0.8,-1.3,0.6,-0.6' | split: ',' | slice: i | first }}" style="--n: {{ i }}">
+          <span class="ph__in">
+            <span class="ph__bob">
+              {%- capture hm -%}{% render 'hm-media', p: product, kind: 'show' %}{%- endcapture -%}
+              {%- capture hm_s -%}{% render 'hm-text', p: product, kind: 'short' %}{%- endcapture -%}
+              {%- if hm != blank -%}
+                <img src="{{ hm | split: ',' | first }}" alt="{{ product.title | escape }}" width="600" height="600" loading="eager">
+              {%- else -%}
+                {{ img | image_url: width: 600 | image_tag: alt: product.title, width: 600, height: 600, loading: 'eager' }}
+              {%- endif -%}
+              <span class="ph__tag mono">{{ product.metafields.custom.short_title.value | default: hm_s | default: product.title }} · {{ product.price | money_without_trailing_zeros }}</span>
+            </span>
+          </span>
+        </a>

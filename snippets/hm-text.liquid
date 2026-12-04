@@ -1,0 +1,91 @@
+{%- comment -%}
+  Product texts from the Himera preview (name, code, short name, material, size, description), shipped with the theme
+  so the shop reads exactly like the preview before anyone edits the products. Prints the text for `kind`
+  (title, code, short, material, size, desc) or nothing. Off with "Zdjęcia z sesji z motywu".
+{%- endcomment -%}
+{%- liquid
+  capture key
+    render 'hm-key', p: p
+  endcapture
+  assign key = key | strip
+  assign v = ''
+  case key
+    when 'koszulka'
+      case kind
+        when 'title'
+          assign v = 'Koszulka Himery'
+        when 'code'
+          assign v = 'HMR-04'
+        when 'short'
+          assign v = 'Koszulka'
+        when 'desc'
+          assign v = '<p>Czarna koszulka z dużą grafiką demona Himery i chromowanym napisem na plecach oraz małym czerwonym logo z przodu.</p>'
+      endcase
+    when 'kominiarka'
+      case kind
+        when 'title'
+          assign v = 'Kominiarka Himery'
+        when 'code'
+          assign v = 'HMR-01'
+        when 'short'
+          assign v = 'Kominiarka'
+        when 'material'
+          assign v = '96% wiskoza, 4% elastan'
+        when 'size'
+          assign v = 'Uniwersalny (unisex)'
+        when 'desc'
+          assign v = '<p>Kominiarka z logo Himery, ta sama, którą widzisz na nagraniach. Lekki, oddychający materiał, haft na wysokości ust.</p>'
+      endcase
+    when 'flaga'
+      case kind
+        when 'title'
+          assign v = 'Flaga Himery'
+        when 'code'
+          assign v = 'HMR-02'
+        when 'short'
+          assign v = 'Flaga'
+        when 'material'
+          assign v = 'Trwały, lekki materiał'
+        when 'size'
+          assign v = '60 × 50 cm, bez kija'
+        when 'desc'
+          assign v = '<p>Tworzona po to, by się z nią obnosić. Sama flaga 60×50 cm, bez kija, tunel z lewej strony 22 mm. Trwały i lekki materiał.</p>'
+      endcase
+    when 'napis'
+      case kind
+        when 'title'
+          assign v = 'Naklejka na samochód — napis'
+        when 'code'
+          assign v = 'HMR-05'
+        when 'short'
+          assign v = 'Napis · biały'
+        when 'material'
+          assign v = 'Folia samochodowa'
+        when 'size'
+          assign v = 'Na szybę lub karoserię'
+        when 'desc'
+          assign v = '<p>Napis HIMERA w ostrym kroju, na szybę albo karoserię.</p>'
+      endcase
+    when 'nak-c', 'nak-b', 'nak'
+      case kind
+        when 'title'
+          assign v = 'Naklejka na samochód — logo Himery'
+          if key == 'nak-c'
+            assign v = 'Naklejka na samochód — logo Himery, czarna'
+          elsif key == 'nak-b'
+            assign v = 'Naklejka na samochód — logo Himery, biała'
+          endif
+        when 'code'
+          assign v = 'HMR-03'
+        when 'short'
+          assign v = 'Naklejka'
+        when 'material'
+          assign v = 'Folia samochodowa'
+        when 'size'
+          assign v = '10 × 12 cm'
+        when 'desc'
+          assign v = '<p>Stań się częścią Himery. Logo na auto, do przyklejenia w kilka minut. Folia odporna na myjnię i słońce. Czarna na jasne auta, biała na ciemne.</p>'
+      endcase
+  endcase
+  echo v
+-%}

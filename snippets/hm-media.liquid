@@ -9,29 +9,10 @@
   Usage: {%- capture hm -%}{% render 'hm-media', p: product, kind: 'show' %}{%- endcapture -%}
 {%- endcomment -%}
 {%- liquid
-  assign raw = p.title | append: ' ' | append: p.handle
-  assign t = raw | downcase
-  assign key = ''
-  if settings.hm_bundled == false
-    assign key = ''
-  elsif t contains 'koszul'
-    assign key = 'koszulka'
-  elsif t contains 'kominiar'
-    assign key = 'kominiarka'
-  elsif t contains 'flag'
-    assign key = 'flaga'
-  elsif t contains 'naklej' or t contains 'sticker' or t contains 'wlep'
-    if t contains 'napis'
-      assign key = 'napis'
-    elsif t contains 'biał' or t contains 'bial' or raw contains 'BIAŁ' or t contains 'white'
-      assign key = 'nak-b'
-    elsif t contains 'czarn' or raw contains 'CZARN' or t contains 'black'
-      assign key = 'nak-c'
-    else
-      assign key = 'nak'
-    endif
-  endif
-
+  capture key
+    render 'hm-key', p: p
+  endcapture
+  assign key = key | strip
   assign list = ''
   case key
     when 'koszulka'

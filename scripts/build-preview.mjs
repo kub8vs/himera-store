@@ -84,6 +84,7 @@ const globals = {
   collections,
   all_products: Object.fromEntries(products.map((p) => [p.handle, p])),
   linklists,
+  pages: Object.fromEntries((data.pages || []).map((pg, i) => [pg.handle, { ...pg, id: i + 1, url: `/pages/${pg.handle}` }])),
   localization: { language: { iso_code: 'pl' } },
   content_for_header: '',
   powered_by_link: '',

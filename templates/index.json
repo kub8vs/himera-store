@@ -3,7 +3,6 @@
     "intro": {
       "type": "hero-himera",
       "settings": {
-        "collection": "latajace",
         "limit": 5
       }
     },
@@ -17,7 +16,7 @@
             "title": "Ekipa? Logo? Społeczność?",
             "text": "Nikt nie wie, ale każdy ją usłyszy...",
             "label": "O Himerze",
-            "url": "/pages/o-himerze"
+            "url": "/?view=o-himerze"
           }
         },
         "c2": {

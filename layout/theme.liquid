@@ -28,10 +28,16 @@
   {%- if preview -%}<script>window.HIMERA_PREVIEW = true;</script>{%- endif -%}
   {{ content_for_header }}
 </head>
-<body class="tpl-{{ template.name }}" data-eggs="{{ settings.easter_eggs }}" data-away-title="{{ settings.away_title | escape }}">
+{%- liquid
+  assign tpl = template.name
+  if template.name == 'index' and template.suffix != blank
+    assign tpl = 'page'
+  endif
+-%}
+<body class="tpl-{{ tpl }}" data-eggs="{{ settings.easter_eggs }}" data-away-title="{{ settings.away_title | escape }}">
   <a class="skip-link" href="#main">{{ 'general.skip_to_content' | t }}</a>
   <div class="grain" aria-hidden="true"></div>
-  <div class="top{% if template.name == 'index' %} top--intro{% endif %}" data-top>
+  <div class="top{% if tpl == 'index' %} top--intro{% endif %}" data-top>
     {%- comment -%} products page: the delivery line sits under the menu {%- endcomment -%}
     {%- if template.name == 'collection' -%}
       {% section 'header' %}

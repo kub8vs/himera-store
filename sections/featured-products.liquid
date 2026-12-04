@@ -18,11 +18,13 @@
         <span class="feat__rank">{{ forloop.index | prepend: '0' }}</span>
         <span class="feat__media">
           {%- assign show = product.metafields.custom.showcase_image.value | default: product.featured_image -%}
-          {% render 'hm-img', p: product, width: 900, alt: product.title %}
+          {%- capture pt -%}{% render 'hm-text', p: product, kind: 'title' %}{%- endcapture -%}{%- assign pt = pt | default: product.title -%}
+          {%- capture hm_c -%}{% render 'hm-text', p: product, kind: 'code' %}{%- endcapture -%}
+          {% render 'hm-img', p: product, width: 900, alt: pt %}
         </span>
         <span class="feat__meta">
-          <span class="mono">{{ product.metafields.custom.code.value | default: product.type }}</span>
-          <span class="feat__title">{{ product.title }}</span>
+          <span class="mono">{{ product.metafields.custom.code.value | default: hm_c | default: product.type }}</span>
+          <span class="feat__title">{{ pt }}</span>
           {% render 'price', product: product %}
           {%- unless product.available -%}<span class="mono feat__out">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
         </span>

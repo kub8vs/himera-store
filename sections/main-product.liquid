@@ -1,6 +1,25 @@
 {%- liquid
+  capture hm_t
+    render 'hm-text', p: product, kind: 'title'
+  endcapture
+  capture hm_c
+    render 'hm-text', p: product, kind: 'code'
+  endcapture
+  capture hm_s
+    render 'hm-text', p: product, kind: 'short'
+  endcapture
+  capture hm_m
+    render 'hm-text', p: product, kind: 'material'
+  endcapture
+  capture hm_z
+    render 'hm-text', p: product, kind: 'size'
+  endcapture
+  capture hm_d
+    render 'hm-text', p: product, kind: 'desc'
+  endcapture
+  assign pt = hm_t | default: product.title
   assign img = product.metafields.custom.showcase_image.value | default: product.featured_image
-  assign code = product.metafields.custom.code.value | default: product.type
+  assign code = product.metafields.custom.code.value | default: hm_c | default: product.type
   assign variant = product.selected_or_first_available_variant
 -%}
 <section class="pdp" data-pdp>
@@ -23,9 +42,9 @@
   <div class="pdp__info">
     <nav class="pdp__crumbs mono" aria-label="Okruszki"><a href="{{ routes.root_url }}">HIMERA</a> / <a href="{{ routes.all_products_collection_url }}">{{ 'products.all' | t }}</a></nav>
     <span class="mono pdp__code">{{ code }}</span>
-    <h1 class="pdp__title">{{ product.title }}</h1>
+    <h1 class="pdp__title">{{ pt }}</h1>
     {% render 'price', product: product %}
-    <div class="pdp__desc rte">{{ product.description }}</div>
+    <div class="pdp__desc rte">{{ hm_d | default: product.description }}</div>
 
     {%- form 'product', product, class: 'pdp__form', data-type: 'add' -%}
       {%- unless product.has_only_default_variant -%}
@@ -43,7 +62,7 @@
           <button type="button" data-qty-plus aria-label="Więcej">+</button>
         </div>
         {%- if product.available -%}
-          <button class="btn btn--bone pdp__add" type="submit" data-add data-title="{{ product.title | escape }}" data-price="{{ product.price }}" data-url="{{ product.url }}" data-img="{{ product.featured_image | image_url: width: 300 }}">{{ 'products.add_to_cart' | t }}{% render 'icon-arrow' %}</button>
+          <button class="btn btn--bone pdp__add" type="submit" data-add data-title="{{ pt | escape }}" data-price="{{ product.price }}" data-url="{{ product.url }}" data-img="{{ product.featured_image | image_url: width: 300 }}">{{ 'products.add_to_cart' | t }}{% render 'icon-arrow' %}</button>
         {%- else -%}
           <span class="btn btn--off pdp__add" aria-disabled="true">{{ 'products.sold_out' | t }}</span>
         {%- endif -%}

@@ -5,7 +5,7 @@
     <div class="ab__copy wrap">
       {%- if section.settings.kicker != blank -%}<span class="mono part__kicker">{{ section.settings.kicker }}</span>{%- endif -%}
       <h1 class="ab__h">{{ page.title | default: section.settings.title }}</h1>
-      <div class="ab__text rte">{{ page.content }}</div>
+      <div class="ab__text rte">{{ page.content | default: section.settings.text }}</div>
     </div>
     <div class="part__stage">
       <div class="hero__floor" aria-hidden="true"></div>
@@ -39,6 +39,7 @@
   "settings": [
     { "type": "text", "id": "kicker", "label": "Nadtytuł", "default": "Himera" },
     { "type": "text", "id": "title", "label": "Tytuł (gdy strona go nie ma)", "default": "O Himerze" },
+    { "type": "richtext", "id": "text", "label": "Tekst (gdy strona go nie ma)", "default": "<p>Od samego początku HIMERA kieruje się własną wizją. Wizją, której pełny zamysł wciąż pozostaje tajemnicą.</p><p>To, co zaczęło się od jednej osoby, przerodziło się w ruch, który z każdym dniem przyciąga coraz więcej ludzi i zdobywa coraz większe uznanie.</p><p>To dopiero początek.</p><p><strong>STAŃ SIĘ CZĘŚCIĄ HIMERY.</strong></p>" },
     { "type": "text", "id": "marquee", "label": "Pasek przewijany na dole ekranu", "default": "JESTEŚMY RUCHEM · A TY JEGO CZĘŚCIĄ" },
     { "type": "text", "id": "car_alt", "label": "Opis auta", "default": "Czarne BMW M3 z okleiną Himery" }
   ],
