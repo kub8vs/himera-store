@@ -1117,9 +1117,13 @@ html.sr-on .ftr { display: none; }
 .is-white .sr__ph--light { opacity: 1; }
 .sr__gal { --gg: clamp(12px, 1.4vw, 20px); display: grid; gap: var(--gg); width: 100vw; margin-left: calc(50% - 50vw); }
 .sr__galhead { display: grid; gap: 16px; justify-items: start; width: min(1240px, 100% - 2 * var(--gutter)); margin: 0 auto clamp(14px, 2.6vw, 34px); }
-.sr__galrow { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-.sr__galtrack { display: flex; width: max-content; animation: srGal var(--gal-dur, 60s) linear infinite; }
-.sr__galrow--right .sr__galtrack { animation-direction: reverse; }
+.sr__galrow { position: relative; overflow: hidden; }
+.sr__galrow::before, .sr__galrow::after { content: ''; position: absolute; top: 0; bottom: 0; z-index: 2; width: 7%; pointer-events: none; }
+.sr__galrow::before { left: 0; background: linear-gradient(90deg, var(--ink), rgba(7, 6, 6, 0)); }
+.sr__galrow::after { right: 0; background: linear-gradient(270deg, var(--ink), rgba(7, 6, 6, 0)); }
+.sr__galtrack { display: flex; width: max-content; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; animation: srGal var(--gal-dur, 60s) linear infinite; }
+.sr__galrow--right .sr__galtrack { animation-name: srGalR; }
+@keyframes srGalR { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
 .sr__galrow:hover .sr__galtrack { animation-play-state: paused; }
 @keyframes srGal { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 .sr__gi { position: relative; flex: none; height: clamp(230px, 25vw, 380px); aspect-ratio: 4 / 5; margin: 0 var(--gg) 0 0; border-radius: 24px; overflow: hidden; background: #0d0808; box-shadow: inset 0 0 0 1px rgba(236, 230, 224, .06); }

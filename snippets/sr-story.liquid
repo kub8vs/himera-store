@@ -121,7 +121,7 @@
                     assign jj = gal_ix[j] | plus: 0
                     assign m = p.images[jj]
                   -%}
-                  <figure class="sr__gi"{% if half == 2 %} aria-hidden="true"{% endif %}><img src="{{ m | image_url: width: 700 }}" alt="{% if half == 1 and k == 1 and r == 1 %}{{ m.alt | default: p.title | escape }}{% endif %}" loading="lazy" decoding="async" width="560" height="700"></figure>
+                  <figure class="sr__gi"{% if half == 2 %} aria-hidden="true"{% endif %}><img src="{{ m | image_url: width: 700 }}" alt="{% if half == 1 and k == 1 and r == 1 %}{{ m.alt | default: p.title | escape }}{% endif %}" decoding="async" width="560" height="700"></figure>
                 {%- endfor -%}
               {%- endfor -%}
             {%- endfor -%}
