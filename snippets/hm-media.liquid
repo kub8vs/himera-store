@@ -22,7 +22,7 @@
         when 'rows'
           assign list = 'koszulka-foto-1,koszulka-foto-2,koszulka-foto-3'
         when 'gal'
-          assign list = 'koszulka-foto-1,koszulka-foto-2,koszulka-foto-3,koszulka-foto-4,koszulka-gal-1,koszulka-gal-2-2,koszulka-gal-3,koszulka-gal-6,koszulka-gal-7,koszulka-gal-8,koszulka-gal-9,koszulka-gal-10,koszulka-gal-12,koszulka-gal-13,koszulka-gal-14'
+          assign list = 'koszulka-foto-1,koszulka-foto-2,koszulka-foto-3,koszulka-foto-4,koszulka-gal-1,koszulka-gal-2-2,koszulka-gal-3,koszulka-gal-6,koszulka-gal-7,koszulka-gal-8,koszulka-gal-9,koszulka-gal-10,koszulka-gal-12,koszulka-gal-13,koszulka-gal-14,dod-1,dod-2,dod-13,dod-14,dod-9,dod-5,dod-6,dod-4,dod-8'
       endcase
     when 'kominiarka'
       case kind
@@ -35,7 +35,7 @@
         when 'rows_light'
           assign list = 'kominiarka-biala-foto-1,kominiarka-biala-foto-2,kominiarka-biala-foto-3'
         when 'gal'
-          assign list = 'kominiarka-czarna-foto-1,kominiarka-biala-foto-1,kominiarka-czarna-foto-2,kominiarka-biala-foto-2,kominiarka-czarna-foto-3,kominiarka-biala-foto-3,kominiarka-biala-gal-4,kominiarka-biala-gal-5'
+          assign list = 'kominiarka-czarna-foto-1,kominiarka-biala-foto-1,kominiarka-czarna-foto-2,kominiarka-biala-foto-2,kominiarka-czarna-foto-3,kominiarka-biala-foto-3,kominiarka-biala-gal-4,kominiarka-biala-gal-5,dod-3,dod-11,dod-7,dod-12,dod-4,dod-9,dod-8'
       endcase
     when 'flaga'
       case kind
@@ -44,28 +44,34 @@
         when 'rows'
           assign list = 'flaga-foto-1,flaga-foto-2,flaga-foto-3'
         when 'gal'
-          assign list = 'flaga-foto-1,flaga-foto-2,flaga-foto-3,flaga-foto-4'
+          assign list = 'flaga-foto-1,flaga-foto-2,flaga-foto-3,flaga-foto-4,dod-10,dod-5,dod-6'
       endcase
     when 'napis'
       case kind
         when 'show'
           assign list = 'sticker-napis'
         when 'rows'
-          assign list = 'naklejka-napis-1-przod,naklejka-napis-3-na-aucie,naklejka-napis-2-kadr'
+          assign list = 'naklejka-napis-1-przod,nak-4,nak-3'
+        when 'gal'
+          assign list = 'nak-1,nak-4,nak-5,nak-7,nak-3,nak-6,nak-2'
       endcase
     when 'nak-b'
       case kind
         when 'show'
           assign list = 'sticker-logo-biala'
         when 'rows'
-          assign list = 'naklejka-biala-1-przod,naklejka-biala-3-na-aucie,naklejka-biala-2-kadr'
+          assign list = 'naklejka-biala-1-przod,nak-7,nak-2'
+        when 'gal'
+          assign list = 'nak-1,nak-4,nak-5,nak-7,nak-3,nak-6,nak-2'
       endcase
     when 'nak-c'
       case kind
         when 'show'
           assign list = 'sticker-logo-czarna'
         when 'rows'
-          assign list = 'naklejka-czarna-1-przod,naklejka-czarna-3-na-aucie,naklejka-czarna-2-kadr'
+          assign list = 'naklejka-czarna-1-przod,nak-5,nak-6'
+        when 'gal'
+          assign list = 'nak-1,nak-4,nak-5,nak-7,nak-3,nak-6,nak-2'
       endcase
     when 'nak'
       case kind
@@ -74,9 +80,11 @@
         when 'show_light'
           assign list = 'sticker-logo-biala'
         when 'rows'
-          assign list = 'naklejka-czarna-1-przod,naklejka-czarna-3-na-aucie,naklejka-czarna-2-kadr'
+          assign list = 'naklejka-czarna-1-przod,nak-5,nak-6'
         when 'rows_light'
-          assign list = 'naklejka-biala-1-przod,naklejka-biala-3-na-aucie,naklejka-biala-2-kadr'
+          assign list = 'naklejka-biala-1-przod,nak-7,nak-2'
+        when 'gal'
+          assign list = 'nak-1,nak-4,nak-5,nak-7,nak-3,nak-6,nak-2'
       endcase
   endcase
   assign names = list | split: ','
