@@ -77,6 +77,72 @@
      "alt": "Koszulka Himery, przód",
      "width": 1100,
      "height": 1650
+    },
+    {
+     "src": "/media/koszulka-gal-1.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/koszulka-gal-10.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/koszulka-gal-12.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/koszulka-gal-13.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/koszulka-gal-14.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/koszulka-gal-2-2.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/koszulka-gal-3.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/koszulka-gal-6.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/koszulka-gal-7.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/koszulka-gal-8.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/koszulka-gal-9.webp",
+     "alt": "Koszulka Himery, sesja",
+     "width": 800,
+     "height": 1200
     }
    ],
    "showcase": "/media/koszulka-tyl.webp",
@@ -135,6 +201,18 @@
      "alt": "Biała kominiarka Himery na Himerze",
      "width": 1100,
      "height": 1650
+    },
+    {
+     "src": "/media/kominiarka-biala-gal-4.webp",
+     "alt": "Biała kominiarka Himery, sesja",
+     "width": 800,
+     "height": 1200
+    },
+    {
+     "src": "/media/kominiarka-biala-gal-5.webp",
+     "alt": "Biała kominiarka Himery, sesja",
+     "width": 800,
+     "height": 1200
     }
    ],
    "showcase": "/media/kominiarka-czarna.webp",

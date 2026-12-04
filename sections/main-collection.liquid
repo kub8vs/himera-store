@@ -72,7 +72,7 @@
     {%- for block in picks -%}
       {%- assign p = block.settings.product -%}
       {%- if p != blank -%}
-        {% render 'sr-story', p: p, b: block, idx: n %}
+        {% render 'sr-story', p: p, b: block, idx: n, s: section.settings %}
         {%- assign n = n | plus: 1 -%}
       {%- endif -%}
     {%- endfor -%}
@@ -86,6 +86,8 @@
 {
   "name": "Showroom produktów",
   "settings": [
+    { "type": "text", "id": "gal_kicker", "label": "Galeria pod produktem: mały napis", "default": "Galeria" },
+    { "type": "text", "id": "gal_title", "label": "Galeria pod produktem: tytuł", "default": "Himera w ruchu." },
     { "type": "text", "id": "hud_1", "label": "Napis w prawym rogu (1)", "default": "Darmowa dostawa" },
     { "type": "text", "id": "hud_2", "label": "Napis w prawym rogu (2)", "default": "od 70 zł" },
     { "type": "text", "id": "hint", "label": "Podpowiedź pod showroomem", "default": "Kliknij produkt" },

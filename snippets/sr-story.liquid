@@ -77,4 +77,57 @@
       </section>
     {%- endif -%}
   {%- endfor -%}
+
+  {%- comment -%}
+    Gallery under the three rows, before „Dołącz do Himery”: two strips of the product's photo-shoot photos
+    (portrait photos only), the upper one drifting right, the lower one left. Hover pauses a strip.
+  {%- endcomment -%}
+  {%- liquid
+    assign gal_list = ''
+    for m in p.images
+      if m.aspect_ratio and m.aspect_ratio < 0.9
+        assign gal_list = gal_list | append: forloop.index0 | append: ','
+      endif
+    endfor
+    assign gal_ix = gal_list | split: ','
+    assign gal_n = 0
+    if gal_list != ''
+      assign gal_n = gal_ix.size
+    endif
+  -%}
+  {%- if gal_n >= 3 -%}
+    {%- liquid
+      assign reps = 10 | divided_by: gal_n | floor | plus: 1
+      assign tiles = gal_n | times: reps
+      assign dur = tiles | times: 6
+    -%}
+    <section class="sr__gal" data-sr-gal aria-label="{{ s.gal_title | default: 'Galeria' | escape }}">
+      <div class="sr__galhead">
+        <span class="mono sr__rownum">{{ s.gal_kicker | default: 'Galeria' }}</span>
+        <h3 class="sr__rowh">{{ s.gal_title | default: 'Himera w ruchu.' }}</h3>
+      </div>
+      {%- for r in (1..2) -%}
+        <div class="sr__galrow sr__galrow--{% if r == 1 %}right{% else %}left{% endif %}" style="--gal-dur: {{ dur }}s">
+          <div class="sr__galtrack">
+            {%- for half in (1..2) -%}
+              {%- for k in (1..reps) -%}
+                {%- for t in (1..gal_n) -%}
+                  {%- liquid
+                    if r == 1
+                      assign j = t | minus: 1
+                    else
+                      assign j = gal_n | minus: t
+                    endif
+                    assign jj = gal_ix[j] | plus: 0
+                    assign m = p.images[jj]
+                  -%}
+                  <figure class="sr__gi"{% if half == 2 %} aria-hidden="true"{% endif %}><img src="{{ m | image_url: width: 700 }}" alt="{% if half == 1 and k == 1 and r == 1 %}{{ m.alt | default: p.title | escape }}{% endif %}" loading="lazy" decoding="async" width="560" height="700"></figure>
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </section>
+  {%- endif -%}
 </div>
