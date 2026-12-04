@@ -1,3 +1,5 @@
+{%- capture only_hide -%}{% render 'only-on', s: section.settings.only_on, tn: template.name, ph: page.handle, pt: page.title %}{%- endcapture -%}
+{%- unless only_hide == 'hide' -%}
 <section class="mani" id="{{ section.settings.anchor | default: 'o-himerze' }}">
   {%- if section.settings.marquee != blank -%}
   <div class="mani__marquee" aria-hidden="true">
@@ -22,10 +24,12 @@
     </ol>
   </div>
 </section>
+{%- endunless -%}
 {% schema %}
 {
   "name": "O Himerze",
   "settings": [
+    { "type": "text", "id": "only_on", "label": "Pokaż tylko na stronach", "info": "Uchwyty stron po przecinku, np. o-himerze. Puste: zawsze." },
     { "type": "text", "id": "anchor", "label": "Kotwica (#)", "default": "o-himerze" },
     { "type": "text", "id": "marquee", "label": "Pasek przewijany (puste = bez paska)", "default": "JESTEŚMY RUCHEM · A TY JEGO CZĘŚCIĄ" },
     { "type": "textarea", "id": "heading", "label": "Nagłówek", "default": "Himera to nie logo na kominiarce. To ludzie, którzy wyjeżdżają w nocy i wracają razem." },

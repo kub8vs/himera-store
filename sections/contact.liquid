@@ -1,3 +1,5 @@
+{%- capture only_hide -%}{% render 'only-on', s: section.settings.only_on, tn: template.name, ph: page.handle, pt: page.title %}{%- endcapture -%}
+{%- unless only_hide == 'hide' -%}
 {%- liquid
   assign mail = section.settings.email | default: shop.email
 -%}
@@ -36,10 +38,12 @@
     {%- endform -%}
   </div>
 </section>
+{%- endunless -%}
 {% schema %}
 {
   "name": "Kontakt",
   "settings": [
+    { "type": "text", "id": "only_on", "label": "Pokaż tylko na stronach", "info": "Uchwyty stron po przecinku, np. o-himerze. Puste: zawsze." },
     { "type": "text", "id": "kicker", "label": "Nadtytuł", "default": "KONTAKT" },
     { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Napisz do Himery." },
     { "type": "textarea", "id": "text", "label": "Wstęp", "default": "Pytanie o zamówienie, współpracę albo drop? Napisz maila, wiadomość na Instagramie albo przez formularz. Odpisujemy najszybciej, jak się da." },

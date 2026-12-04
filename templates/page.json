@@ -3,9 +3,128 @@
     "main": {
       "type": "main-page",
       "settings": {}
+    },
+    "ab_main": {
+      "type": "about-hero",
+      "settings": {
+        "only_on": "o-himerze"
+      }
+    },
+    "ab_about": {
+      "type": "manifest",
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "title": "Społeczność",
+            "text": "Każdy, kto nosi Himerę, jest jej częścią."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "title": "Krótkie serie",
+            "text": "Drop wychodzi w małej liczbie. Kiedy się kończy, nie wraca w tej samej formie."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "title": "Własna droga",
+            "text": "Nie podążamy za tym, co robią wszyscy. HIMERA powstała dla tych, którzy szukają własnej drogi i nie boją się wyróżniać."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "marquee": "",
+        "heading": "HIMERA to nie logo na kominiarce. To coś znacznie więcej.",
+        "text": "To ludzie, którzy nie zadowalają się przeciętnością. Nie podążają ślepo za tym, co narzuca świat. Szukają własnej drogi, przekraczają granice i pragną czegoś więcej.",
+        "only_on": "o-himerze"
+      }
+    },
+    "ab_join": {
+      "type": "join-cta",
+      "settings": {
+        "only_on": "o-himerze"
+      }
+    },
+    "fq_faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "q",
+          "settings": {
+            "question": "Ile kosztuje dostawa?",
+            "answer": "<p>Od 150 zł dostawa jest darmowa. Przy mniejszym zamówieniu koszt dostawy zobaczysz w kasie przed zapłatą.</p>"
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "question": "Kiedy wyślecie moje zamówienie?",
+            "answer": "<p>Czas wysyłki podajemy przy produkcie i w potwierdzeniu zamówienia. Gdy paczka wyjdzie, dostaniesz maila z numerem do śledzenia.</p>"
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "question": "Czy mogę zwrócić produkt?",
+            "answer": "<p>Tak. Kupując online, masz 14 dni na odstąpienie od umowy bez podawania przyczyny. Szczegóły znajdziesz w regulaminie i zakładce Zwroty.</p>"
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "question": "Jakie są formy płatności?",
+            "answer": "<p>Wszystkie dostępne metody zobaczysz w kasie. Płatność przechodzi przez bezpieczną bramkę Shopify.</p>"
+          }
+        },
+        "q5": {
+          "type": "q",
+          "settings": {
+            "question": "Produkt jest wyprzedany. Wróci?",
+            "answer": "<p>Dropy to krótkie serie i nie zawsze wracają w tej samej formie. Obserwuj nas na Instagramie, tam najpierw ogłaszamy nowe serie.</p>"
+          }
+        },
+        "q6": {
+          "type": "q",
+          "settings": {
+            "question": "Jak się z wami skontaktować?",
+            "answer": "<p>Napisz do nas na Instagramie albo mailowo. Adres znajdziesz w stopce i w zakładce Kontakt.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "text": "Najczęstsze pytania o zamówienia, dostawę i dropy.",
+        "only_on": "faq"
+      }
+    },
+    "kontakt": {
+      "type": "contact",
+      "settings": {
+        "only_on": "kontakt,contact"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "ab_main",
+    "ab_about",
+    "ab_join",
+    "fq_faq",
+    "kontakt"
   ]
 }

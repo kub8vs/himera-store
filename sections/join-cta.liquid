@@ -1,3 +1,5 @@
+{%- capture only_hide -%}{% render 'only-on', s: section.settings.only_on, tn: template.name, ph: page.handle, pt: page.title %}{%- endcapture -%}
+{%- unless only_hide == 'hide' -%}
 {%- liquid
   if section.settings.image
     assign portrait = section.settings.image | image_url: width: 1400
@@ -49,10 +51,12 @@
     {%- endunless -%}
   </div>
 </section>
+{%- endunless -%}
 {% schema %}
 {
   "name": "Stań się częścią",
   "settings": [
+    { "type": "text", "id": "only_on", "label": "Pokaż tylko na stronach", "info": "Uchwyty stron po przecinku, np. o-himerze. Puste: zawsze." },
     { "type": "text", "id": "anchor", "label": "Kotwica (#)", "default": "dolacz" },
     { "type": "text", "id": "kicker", "label": "Nadtytuł", "default": "LISTA HIMERY" },
     { "type": "text", "id": "heading", "label": "Nagłówek", "info": "Znak | łamie linię.", "default": "Bądź|pierwszy|przy dropie." },
