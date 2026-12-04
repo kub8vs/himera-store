@@ -1458,3 +1458,18 @@ html.sr-on .ftr { display: none; }
 .sr__buy--locked .btn--locked { width: 100%; }
 .buy-lock__note { margin-top: 12px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: rgba(236, 230, 224, .55); }
 .buy-lock__note i { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--blood); box-shadow: 0 0 10px var(--blood); vertical-align: 1px; }
+/* contact page */
+.ctc__row { display: flex; align-items: center; gap: 20px; min-height: 76px; padding: 16px 0; border-bottom: 1px solid var(--line); transition: color .3s, padding .3s; }
+.ctc__row .mono { color: var(--blood); min-width: 92px; font-size: 12px; }
+.ctc__row .faq__q { flex: 1; }
+.ctc__row svg { width: 18px; height: 18px; flex: none; transition: transform .3s; }
+.ctc__row:hover { padding-left: 8px; }
+.ctc__row:hover svg { transform: translateX(4px); }
+.ctc__form { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 12px; }
+.ctc__fh { font-size: 12px; color: var(--mute); margin: 0 0 6px; font-weight: 400; letter-spacing: .14em; }
+.ctc__form textarea { flex: 1; min-width: 0; background: transparent; border: 0; padding: 16px 18px; outline: none; resize: vertical; font: inherit; color: inherit; }
+.ctc__form textarea::placeholder { color: var(--mute); }
+.ctc__send { justify-self: start; min-height: 56px; }
+.ctc__ok, .ctc__err { margin: 0; }
+.ctc__err { color: var(--blood); }
+.ctc__form .join__field:has(textarea) { border-radius: 24px; }

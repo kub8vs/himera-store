@@ -424,6 +424,11 @@
    "template": "faq",
    "title": "FAQ",
    "content": ""
+  },
+  {
+   "handle": "kontakt",
+   "title": "Kontakt",
+   "template": "kontakt"
   }
  ],
  "sample_customer": {

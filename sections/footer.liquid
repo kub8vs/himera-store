@@ -7,11 +7,11 @@
   assign u_terms = shop.terms_of_service.url | default: '/policies/terms-of-service'
   assign u_priv = shop.privacy_policy.url | default: '/policies/privacy-policy'
   assign u_ret = shop.refund_policy.url | default: '/policies/refund-policy'
-  assign u_contact = routes.root_url | append: '?view=faq'
-  if pages['contact'].id
-    assign u_contact = pages['contact'].url
-  elsif pages['kontakt'].id
+  assign u_contact = routes.root_url | append: '?view=kontakt'
+  if pages['kontakt'].id
     assign u_contact = pages['kontakt'].url
+  elsif pages['contact'].id
+    assign u_contact = pages['contact'].url
   endif
 -%}
 <footer class="ftr">

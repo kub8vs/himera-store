@@ -1,0 +1,54 @@
+{%- liquid
+  assign mail = section.settings.email | default: shop.email
+-%}
+<section class="faq ctc wrap" id="kontakt">
+  <div class="faq__head">
+    <span class="mono faq__kicker">{{ section.settings.kicker }}</span>
+    <h1 class="page-h">{{ section.settings.heading }}</h1>
+    {%- if section.settings.text != blank -%}<p class="faq__lead">{{ section.settings.text }}</p>{%- endif -%}
+  </div>
+  <div>
+    <div class="faq__list ctc__list">
+      {%- if mail != blank -%}
+        <a class="ctc__row" href="mailto:{{ mail }}"><span class="mono">E-MAIL</span><span class="faq__q">{{ mail }}</span>{% render 'icon-arrow' %}</a>
+      {%- endif -%}
+      {%- if settings.instagram_url != blank -%}
+        <a class="ctc__row" href="{{ settings.instagram_url }}" target="_blank" rel="noopener"><span class="mono">INSTAGRAM</span><span class="faq__q">{{ section.settings.ig_label }}</span>{% render 'icon-arrow' %}</a>
+      {%- endif -%}
+      {%- if settings.youtube_url != blank -%}
+        <a class="ctc__row" href="{{ settings.youtube_url }}" target="_blank" rel="noopener"><span class="mono">YOUTUBE</span><span class="faq__q">{{ section.settings.yt_label }}</span>{% render 'icon-arrow' %}</a>
+      {%- endif -%}
+    </div>
+    {%- form 'contact', class: 'ctc__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="mono ctc__ok" role="status">{{ section.settings.ok }}</p>
+      {%- else -%}
+        <h2 class="mono ctc__fh">{{ section.settings.form_title }}</h2>
+        {%- if form.errors -%}<p class="mono ctc__err">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <label class="visually-hidden" for="ctc-name">Imię</label>
+        <div class="join__field"><input id="ctc-name" type="text" name="contact[name]" placeholder="Imię" autocomplete="name"></div>
+        <label class="visually-hidden" for="ctc-mail">E-mail</label>
+        <div class="join__field"><input id="ctc-mail" type="email" name="contact[email]" placeholder="E-mail" autocomplete="email" required></div>
+        <label class="visually-hidden" for="ctc-msg">Wiadomość</label>
+        <div class="join__field"><textarea id="ctc-msg" name="contact[body]" rows="5" placeholder="Wiadomość" required></textarea></div>
+        <button class="btn btn--blood ctc__send" type="submit">Wyślij{% render 'icon-arrow' %}</button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Kontakt",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Nadtytuł", "default": "KONTAKT" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Napisz do Himery." },
+    { "type": "textarea", "id": "text", "label": "Wstęp", "default": "Pytanie o zamówienie, współpracę albo drop? Napisz maila, wiadomość na Instagramie albo przez formularz. Odpisujemy najszybciej, jak się da." },
+    { "type": "text", "id": "email", "label": "E-mail", "info": "Puste: e-mail sklepu z ustawień Shopify." },
+    { "type": "text", "id": "ig_label", "label": "Instagram – podpis", "default": "@x.himera" },
+    { "type": "text", "id": "yt_label", "label": "YouTube – podpis", "default": "Bruno Waty" },
+    { "type": "text", "id": "form_title", "label": "Formularz – tytuł", "default": "FORMULARZ" },
+    { "type": "text", "id": "ok", "label": "Po wysłaniu", "default": "Dzięki, wiadomość doszła. Odezwiemy się." }
+  ],
+  "presets": [{ "name": "Kontakt" }]
+}
+{% endschema %}
