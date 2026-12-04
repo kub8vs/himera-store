@@ -1,0 +1,11 @@
+{%- comment -%} Prints about / faq / contact for the shop pages O Himerze, FAQ and Kontakt (by title or handle), else nothing. {%- endcomment -%}
+{%- liquid
+  assign k = pt | append: ' ' | append: ph | downcase
+  if k contains 'himer'
+    echo 'about'
+  elsif k contains 'faq' or k contains 'pytania'
+    echo 'faq'
+  elsif k contains 'kontakt' or k contains 'contact'
+    echo 'contact'
+  endif
+-%}

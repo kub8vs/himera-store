@@ -1,4 +1,16 @@
-{%- capture only_hide -%}{% render 'only-on', s: section.settings.only_on, tn: template.name, ph: page.handle, pt: page.title %}{%- endcapture -%}
+{%- liquid
+  assign only_hide = ''
+  assign sid = section.id | append: ''
+  if sid contains '__ab_' or sid contains '__fq_' or sid contains '__kt_'
+    capture pk
+      render 'page-kind', pt: page.title, ph: page.handle
+    endcapture
+    assign pk = pk | strip
+    if pk != 'about'
+      assign only_hide = 'hide'
+    endif
+  endif
+-%}
 {%- unless only_hide == 'hide' -%}
 {%- liquid
   if section.settings.image
@@ -56,7 +68,6 @@
 {
   "name": "Stań się częścią",
   "settings": [
-    { "type": "text", "id": "only_on", "label": "Pokaż tylko na stronach", "info": "Uchwyty stron po przecinku, np. o-himerze. Puste: zawsze." },
     { "type": "text", "id": "anchor", "label": "Kotwica (#)", "default": "dolacz" },
     { "type": "text", "id": "kicker", "label": "Nadtytuł", "default": "LISTA HIMERY" },
     { "type": "text", "id": "heading", "label": "Nagłówek", "info": "Znak | łamie linię.", "default": "Bądź|pierwszy|przy dropie." },

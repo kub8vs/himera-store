@@ -1,4 +1,16 @@
-{%- capture only_hide -%}{% render 'only-on', s: section.settings.only_on, tn: template.name, ph: page.handle, pt: page.title %}{%- endcapture -%}
+{%- liquid
+  assign only_hide = ''
+  assign sid = section.id | append: ''
+  if sid contains '__ab_' or sid contains '__fq_' or sid contains '__kt_'
+    capture pk
+      render 'page-kind', pt: page.title, ph: page.handle
+    endcapture
+    assign pk = pk | strip
+    if pk != 'about'
+      assign only_hide = 'hide'
+    endif
+  endif
+-%}
 {%- unless only_hide == 'hide' -%}
 <section class="mani" id="{{ section.settings.anchor | default: 'o-himerze' }}">
   {%- if section.settings.marquee != blank -%}
@@ -29,7 +41,6 @@
 {
   "name": "O Himerze",
   "settings": [
-    { "type": "text", "id": "only_on", "label": "Pokaż tylko na stronach", "info": "Uchwyty stron po przecinku, np. o-himerze. Puste: zawsze." },
     { "type": "text", "id": "anchor", "label": "Kotwica (#)", "default": "o-himerze" },
     { "type": "text", "id": "marquee", "label": "Pasek przewijany (puste = bez paska)", "default": "JESTEŚMY RUCHEM · A TY JEGO CZĘŚCIĄ" },
     { "type": "textarea", "id": "heading", "label": "Nagłówek", "default": "Himera to nie logo na kominiarce. To ludzie, którzy wyjeżdżają w nocy i wracają razem." },

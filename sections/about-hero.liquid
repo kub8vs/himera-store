@@ -1,4 +1,16 @@
-{%- capture only_hide -%}{% render 'only-on', s: section.settings.only_on, tn: template.name, ph: page.handle, pt: page.title %}{%- endcapture -%}
+{%- liquid
+  assign only_hide = ''
+  assign sid = section.id | append: ''
+  if sid contains '__ab_' or sid contains '__fq_' or sid contains '__kt_'
+    capture pk
+      render 'page-kind', pt: page.title, ph: page.handle
+    endcapture
+    assign pk = pk | strip
+    if pk != 'about'
+      assign only_hide = 'hide'
+    endif
+  endif
+-%}
 {%- unless only_hide == 'hide' -%}
 {%- comment -%} "O Himerze" first screen: title and page text on the left, the car rolling in on the right, the moving slogan along the bottom edge of the screen. {%- endcomment -%}
 <section class="part ab" data-hero>
@@ -39,7 +51,6 @@
 {
   "name": "O Himerze z autem",
   "settings": [
-    { "type": "text", "id": "only_on", "label": "Pokaż tylko na stronach", "info": "Uchwyty stron po przecinku, np. o-himerze. Puste: zawsze." },
     { "type": "text", "id": "kicker", "label": "Nadtytuł", "default": "Himera" },
     { "type": "text", "id": "title", "label": "Tytuł (gdy strona go nie ma)", "default": "O Himerze" },
     { "type": "richtext", "id": "text", "label": "Tekst (gdy strona go nie ma)", "default": "<p>Od samego początku HIMERA kieruje się własną wizją. Wizją, której pełny zamysł wciąż pozostaje tajemnicą.</p><p>To, co zaczęło się od jednej osoby, przerodziło się w ruch, który z każdym dniem przyciąga coraz więcej ludzi i zdobywa coraz większe uznanie.</p><p>To dopiero początek.</p><p><strong>STAŃ SIĘ CZĘŚCIĄ HIMERY.</strong></p>" },

@@ -1,8 +1,10 @@
 {%- liquid
-  assign special = 'o-himerze,faq,kontakt,contact' | split: ','
-  assign t_h = page.title | handleize
+  capture pk
+    render 'page-kind', pt: page.title, ph: page.handle
+  endcapture
+  assign pk = pk | strip
   assign is_special = false
-  if special contains page.handle or special contains t_h
+  if pk != ''
     assign is_special = true
   endif
 -%}

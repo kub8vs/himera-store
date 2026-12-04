@@ -6,9 +6,7 @@
     },
     "ab_main": {
       "type": "about-hero",
-      "settings": {
-        "only_on": "o-himerze"
-      }
+      "settings": {}
     },
     "ab_about": {
       "type": "manifest",
@@ -43,15 +41,12 @@
       "settings": {
         "marquee": "",
         "heading": "HIMERA to nie logo na kominiarce. To coś znacznie więcej.",
-        "text": "To ludzie, którzy nie zadowalają się przeciętnością. Nie podążają ślepo za tym, co narzuca świat. Szukają własnej drogi, przekraczają granice i pragną czegoś więcej.",
-        "only_on": "o-himerze"
+        "text": "To ludzie, którzy nie zadowalają się przeciętnością. Nie podążają ślepo za tym, co narzuca świat. Szukają własnej drogi, przekraczają granice i pragną czegoś więcej."
       }
     },
     "ab_join": {
       "type": "join-cta",
-      "settings": {
-        "only_on": "o-himerze"
-      }
+      "settings": {}
     },
     "fq_faq": {
       "type": "faq",
@@ -108,15 +103,12 @@
         "q6"
       ],
       "settings": {
-        "text": "Najczęstsze pytania o zamówienia, dostawę i dropy.",
-        "only_on": "faq"
+        "text": "Najczęstsze pytania o zamówienia, dostawę i dropy."
       }
     },
-    "kontakt": {
+    "kt_contact": {
       "type": "contact",
-      "settings": {
-        "only_on": "kontakt,contact"
-      }
+      "settings": {}
     }
   },
   "order": [
@@ -125,6 +117,6 @@
     "ab_about",
     "ab_join",
     "fq_faq",
-    "kontakt"
+    "kt_contact"
   ]
 }
