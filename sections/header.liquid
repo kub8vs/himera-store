@@ -1,6 +1,7 @@
 {%- liquid
   assign left = linklists[section.settings.menu_left]
   assign right = linklists[section.settings.menu_right]
+  assign logo_w = settings.logo_width | default: 54
 -%}
 <header class="hdr" data-header>
   <div class="hdr__corner">
@@ -19,9 +20,9 @@
 
   <a class="hdr__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
     {%- if settings.logo -%}
-      {{ settings.logo | image_url: width: 240 | image_tag: alt: shop.name, width: settings.logo_width }}
+      {{ settings.logo | image_url: width: 240 | image_tag: alt: shop.name, width: logo_w }}
     {%- else -%}
-      <img src="{{ 'himera-logo.webp' | asset_url }}" alt="{{ shop.name }}" width="{{ settings.logo_width }}" height="{{ settings.logo_width | times: 0.83 | round }}">
+      <img src="{{ 'himera-logo.webp' | asset_url }}" alt="{{ shop.name }}" width="{{ logo_w }}" height="{{ logo_w | times: 0.83 | round }}">
     {%- endif -%}
     <i class="hdr__glint" aria-hidden="true"></i><i class="hdr__glint hdr__glint--r" aria-hidden="true"></i>
   </a>

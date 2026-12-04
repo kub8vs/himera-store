@@ -115,7 +115,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .hdr__burger i:first-child { top: 18px; } .hdr__burger i:last-child { top: 25px; }
 .hdr__burger[aria-expanded="true"] i:first-child { transform: translateY(3.5px) rotate(45deg); }
 .hdr__burger[aria-expanded="true"] i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
-.hdr__logo { position: relative; display: block; width: var(--logo-w, 54px); }
+.hdr__logo { position: relative; display: block; width: var(--logo-w, 54px); max-width: 120px; }
 .hdr__logo img { width: 100%; height: auto; }
 /* eye glint: tiny flare over the logo's eyes */
 .hdr__glint {

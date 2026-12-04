@@ -1,6 +1,28 @@
 {
-  "current": {},
+  "current": {
+    "logo_width": 54,
+    "announcement": "Darmowa dostawa od 150 zł",
+    "instagram_url": "https://www.instagram.com/x.himera/",
+    "youtube_url": "https://www.youtube.com/@brunowaty",
+    "hm_bundled": true,
+    "color_ink": "#070606",
+    "color_bone": "#ECE6E0",
+    "color_blood": "#C4161C",
+    "easter_eggs": true,
+    "away_title": "Wróć do ruchu."
+  },
   "presets": {
-    "Default": {}
+    "Default": {
+      "logo_width": 54,
+      "announcement": "Darmowa dostawa od 150 zł",
+      "instagram_url": "https://www.instagram.com/x.himera/",
+      "youtube_url": "https://www.youtube.com/@brunowaty",
+      "hm_bundled": true,
+      "color_ink": "#070606",
+      "color_bone": "#ECE6E0",
+      "color_blood": "#C4161C",
+      "easter_eggs": true,
+      "away_title": "Wróć do ruchu."
+    }
   }
 }

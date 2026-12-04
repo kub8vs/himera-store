@@ -15,10 +15,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <style>
     :root {
-      --ink: {{ settings.color_ink }};
-      --bone: {{ settings.color_bone }};
-      --blood: {{ settings.color_blood }};
-      --logo-w: {{ settings.logo_width }}px;
+      --ink: {{ settings.color_ink | default: '#070606' }};
+      --bone: {{ settings.color_bone | default: '#ECE6E0' }};
+      --blood: {{ settings.color_blood | default: '#C4161C' }};
+      --logo-w: {{ settings.logo_width | default: 54 }}px;
     }
   </style>
   {{ 'theme.css' | asset_url | stylesheet_tag }}
