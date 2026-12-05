@@ -91,6 +91,18 @@
             {%- endfor -%}
           </div>
         </div>
+      {%- else -%}
+        {%- comment -%} One variant in Shopify, but the theme has photos of both colours (kominiarka): show Czarna / Biała to switch the photos. {%- endcomment -%}
+        {%- if hm_light != blank -%}
+          {%- assign light_url = hm_light | split: ',' | first -%}
+          <div class="sr__opts" role="radiogroup" aria-label="Kolor">
+            <span class="mono sr__optlab">Kolor: <b data-sr-optname>Czarna</b></span>
+            <div class="sr__swatches">
+              <button type="button" class="sr__sw sr__sw--dark" role="radio" aria-checked="true" data-sr-var="{{ variant.id }}" data-tone="dark" data-name="Czarna" data-available="{{ variant.available }}" data-img="{{ base_url }}"><i aria-hidden="true"></i><span>Czarna</span></button>
+              <button type="button" class="sr__sw sr__sw--light" role="radio" aria-checked="false" data-sr-var="{{ variant.id }}" data-tone="light" data-name="Biała" data-available="{{ variant.available }}" data-img="{{ light_url }}"><i aria-hidden="true"></i><span>Biała</span></button>
+            </div>
+          </div>
+        {%- endif -%}
       {%- endunless -%}
       {%- if mat != blank or size != blank -%}
         <dl class="sr__specs">
