@@ -18,6 +18,19 @@
         "default": true
       },
       {
+        "type": "text",
+        "id": "drop_at",
+        "label": "Start dropu (licznik)",
+        "info": "Data i godzina startu, np. 2026-12-08 18:00 (czas polski). Puste: bez licznika.",
+        "default": "2026-12-08 18:00"
+      },
+      {
+        "type": "text",
+        "id": "drop_live_note",
+        "label": "Napis po starcie licznika",
+        "default": "Drop wystartował. Zamówienia ruszają za chwilę."
+      },
+      {
         "type": "checkbox",
         "id": "hide_prices",
         "label": "Ukryj ceny",

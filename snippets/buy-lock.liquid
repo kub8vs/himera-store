@@ -1,6 +1,27 @@
-{%- comment -%} Ordering is closed (Ustawienia motywu → Sprzedaż): a padlocked button instead of „Dodaj do koszyka” / „Kup teraz”. Clicking only shows a note. {%- endcomment -%}
+{%- comment -%} Ordering is closed (Ustawienia motywu → Sprzedaż): a padlocked button instead of „Dodaj do koszyka” / „Kup teraz”, with a countdown to the drop start (Start dropu). Clicking only shows a note. {%- endcomment -%}
+{%- liquid
+  assign drop_at = settings.drop_at | strip
+  assign drop_iso = ''
+  if drop_at != blank
+    assign drop_iso = drop_at | replace: ' ', 'T'
+    if drop_iso.size == 16
+      assign drop_iso = drop_iso | append: ':00'
+    endif
+    unless drop_iso contains '+' or drop_iso contains 'Z'
+      assign drop_iso = drop_iso | append: '+01:00'
+    endunless
+  endif
+-%}
 <button type="button" class="btn btn--bone btn--locked{% if class %} {{ class }}{% endif %}" data-locked-btn aria-disabled="true">
   <svg class="icon icon-lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
   <span>{{ settings.locked_label | default: 'Zamawianie wkrótce' }}</span>
 </button>
-{%- if settings.locked_note != blank -%}<p class="mono buy-lock__note"><i aria-hidden="true"></i>{{ settings.locked_note }}</p>{%- endif -%}
+{%- if drop_iso != '' -%}
+  <div class="buy-lock__cd mono" data-drop-cd="{{ drop_iso }}" data-live="{{ settings.drop_live_note | default: 'Drop wystartował.' | escape }}" aria-live="polite">
+    <span class="buy-lock__lbl"><i aria-hidden="true"></i>Drop za</span>
+    <span class="buy-lock__t"><b data-cd-d>--</b><small>dni</small></span>
+    <span class="buy-lock__t"><b data-cd-h>--</b><small>godz</small></span>
+    <span class="buy-lock__t"><b data-cd-m>--</b><small>min</small></span>
+    <span class="buy-lock__t"><b data-cd-s>--</b><small>sek</small></span>
+  </div>
+{%- elsif settings.locked_note != blank -%}<p class="mono buy-lock__note"><i aria-hidden="true"></i>{{ settings.locked_note }}</p>{%- endif -%}

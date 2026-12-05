@@ -68,7 +68,7 @@
         {%- endif -%}
       </div>
     {%- endform -%}
-    {%- unless product.available -%}
+    {%- unless product.available or settings.orders_locked -%}
       <a class="pdp__notify mono" href="{{ routes.root_url }}#dolacz">{{ 'products.notify' | t }} <span aria-hidden="true">↗</span></a>
     {%- endunless -%}
 

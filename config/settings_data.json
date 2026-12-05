@@ -13,7 +13,8 @@
     "color_blood": "#C4161C",
     "easter_eggs": true,
     "away_title": "Wróć do ruchu.",
-    "hide_prices": true
+    "hide_prices": true,
+    "drop_at": "2026-12-08 18:00"
   },
   "presets": {
     "Default": {
@@ -30,7 +31,8 @@
       "color_blood": "#C4161C",
       "easter_eggs": true,
       "away_title": "Wróć do ruchu.",
-      "hide_prices": true
+      "hide_prices": true,
+      "drop_at": "2026-12-08 18:00"
     }
   }
 }

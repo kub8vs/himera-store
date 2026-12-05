@@ -643,7 +643,7 @@
         $('[data-sr-optname]', it).textContent = sw.dataset.name;
         { const pr = $('[data-sr-price]', it); if (pr) pr.textContent = sw.dataset.price; }
         const ok = sw.dataset.available === 'true';
-        if (add) { add.disabled = !ok; buyNow.disabled = !ok; addLab.textContent = ok ? addLab.dataset.on : addLab.dataset.off; notify.hidden = ok; }
+        if (add) { add.disabled = !ok; buyNow.disabled = !ok; addLab.textContent = ok ? addLab.dataset.on : addLab.dataset.off; if (notify) notify.hidden = ok; }
         swapImg(k, sw.dataset.img);
         setTone(sw.dataset.tone === 'light');
       }));
@@ -1062,4 +1062,28 @@
     });
     window.addEventListener('pageshow', (e) => { if (e.persisted) veil.classList.remove('is-in', 'is-cover'); });
   }
+})();
+
+// drop countdown (Ustawienia motywu → Sprzedaż → Start dropu)
+(() => {
+  const els = Array.from(document.querySelectorAll('[data-drop-cd]'));
+  if (!els.length) return;
+  const pad = (n) => String(n).padStart(2, '0');
+  const tick = () => {
+    els.forEach((el) => {
+      const end = Date.parse(el.dataset.dropCd);
+      if (isNaN(end)) { el.hidden = true; return; }
+      let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      if (s === 0) { if (!el.classList.contains('is-live')) { el.classList.add('is-live'); el.querySelector('.buy-lock__lbl').lastChild.textContent = el.dataset.live; } return; }
+      const d = Math.floor(s / 86400); s -= d * 86400;
+      const h = Math.floor(s / 3600); s -= h * 3600;
+      const m = Math.floor(s / 60); s -= m * 60;
+      el.querySelector('[data-cd-d]').textContent = pad(d);
+      el.querySelector('[data-cd-h]').textContent = pad(h);
+      el.querySelector('[data-cd-m]').textContent = pad(m);
+      el.querySelector('[data-cd-s]').textContent = pad(s);
+    });
+  };
+  tick();
+  setInterval(tick, 1000);
 })();

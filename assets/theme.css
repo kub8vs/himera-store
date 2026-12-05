@@ -1473,3 +1473,13 @@ html.sr-on .ftr { display: none; }
 .ctc__ok, .ctc__err { margin: 0; }
 .ctc__err { color: var(--blood); }
 .ctc__form .join__field:has(textarea) { border-radius: 24px; }
+/* drop countdown under the padlocked button */
+.buy-lock__cd { display: flex; align-items: center; gap: clamp(10px, 1.4vw, 18px); margin-top: 14px; flex-wrap: wrap; }
+.buy-lock__lbl { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: rgba(236, 230, 224, .55); margin-right: 2px; }
+.buy-lock__lbl i { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--blood); box-shadow: 0 0 10px var(--blood); vertical-align: 1px; animation: cdPulse 1.6s ease-in-out infinite; }
+.buy-lock__t { display: inline-flex; align-items: baseline; gap: 4px; }
+.buy-lock__t b { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1; color: var(--bone); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.buy-lock__t small { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: rgba(236, 230, 224, .5); }
+.buy-lock__cd.is-live .buy-lock__t { display: none; }
+@keyframes cdPulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .buy-lock__lbl i { animation: none; } }
