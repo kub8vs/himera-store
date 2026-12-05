@@ -50,7 +50,7 @@
       {%- unless product.has_only_default_variant -%}
         <label class="mono pdp__label" for="pdp-variant">{{ product.options.first }}</label>
         <select id="pdp-variant" name="id" class="pdp__select">
-          {%- for v in product.variants -%}<option value="{{ v.id }}"{% if v == variant %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }} · {{ v.price | money }}</option>{%- endfor -%}
+          {%- for v in product.variants -%}<option value="{{ v.id }}"{% if v == variant %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }}{% unless settings.hide_prices %} · {{ v.price | money }}{% endunless %}</option>{%- endfor -%}
         </select>
       {%- else -%}
         <input type="hidden" name="id" value="{{ variant.id }}">

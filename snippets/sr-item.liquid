@@ -44,6 +44,7 @@
   <div class="sr__info">
     <span class="mono sr__meta">{{ num }} / {{ tot }}{% if mat != blank %} — {{ mat }}{% endif %}{% if size != blank %} · {{ size }}{% endif %}</span>
     <h2 class="sr__name" data-sr-split>{{ pt }}</h2>
+    {%- unless settings.hide_prices -%}
     <div class="sr__price">
       <span class="sr__now" data-sr-price>{{ variant.price | default: p.price | money }}</span>
       {%- if p.compare_at_price > p.price -%}
@@ -51,6 +52,7 @@
         <s class="sr__was">{{ p.compare_at_price | money }}</s><span class="sr__off mono">-{{ off }}%</span>
       {%- endif -%}
     </div>
+    {%- endunless -%}
     {%- assign pts = points | default: p.metafields.custom.points.value | split: '|' -%}
     {%- if pts.size > 0 -%}
       <ul class="sr__points">{%- for t in pts limit: 3 -%}<li><i aria-hidden="true"></i>{{ t | strip }}</li>{%- endfor -%}</ul>
@@ -83,7 +85,7 @@
                   endif
                 endif
               -%}
-              <button type="button" class="sr__sw sr__sw--{{ tone }}" role="radio" aria-checked="{% if v.id == variant.id %}true{% else %}false{% endif %}" data-sr-var="{{ v.id }}" data-tone="{{ tone }}" data-name="{{ v.title | escape }}" data-price="{{ v.price | money | escape }}" data-available="{{ v.available }}" data-img="{{ vimg_url }}">
+              <button type="button" class="sr__sw sr__sw--{{ tone }}" role="radio" aria-checked="{% if v.id == variant.id %}true{% else %}false{% endif %}" data-sr-var="{{ v.id }}" data-tone="{{ tone }}" data-name="{{ v.title | escape }}"{% unless settings.hide_prices %} data-price="{{ v.price | money | escape }}"{% endunless %} data-available="{{ v.available }}" data-img="{{ vimg_url }}">
                 <i aria-hidden="true"></i><span>{{ v.title }}</span>{%- unless v.available -%}<em class="mono">{{ 'products.sold_out' | t }}</em>{%- endunless -%}
               </button>
             {%- endfor -%}

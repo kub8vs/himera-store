@@ -13,7 +13,7 @@
               {%- else -%}
                 {{ img | image_url: width: 600 | image_tag: alt: product.title, width: 600, height: 600, loading: 'eager' }}
               {%- endif -%}
-              <span class="ph__tag mono">{{ product.metafields.custom.short_title.value | default: hm_s | default: product.title }} · {{ product.price | money_without_trailing_zeros }}</span>
+              <span class="ph__tag mono">{{ product.metafields.custom.short_title.value | default: hm_s | default: product.title }}{% unless settings.hide_prices %} · {{ product.price | money_without_trailing_zeros }}{% endunless %}</span>
             </span>
           </span>
         </a>

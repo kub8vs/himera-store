@@ -641,7 +641,7 @@
         sws.forEach((x) => x.setAttribute('aria-checked', x === sw ? 'true' : 'false'));
         idIn.value = sw.dataset.srVar;
         $('[data-sr-optname]', it).textContent = sw.dataset.name;
-        $('[data-sr-price]', it).textContent = sw.dataset.price;
+        { const pr = $('[data-sr-price]', it); if (pr) pr.textContent = sw.dataset.price; }
         const ok = sw.dataset.available === 'true';
         if (add) { add.disabled = !ok; buyNow.disabled = !ok; addLab.textContent = ok ? addLab.dataset.on : addLab.dataset.off; notify.hidden = ok; }
         swapImg(k, sw.dataset.img);
@@ -801,7 +801,7 @@
         const sw = $('[data-sr-var][aria-checked="true"]', form);
         const sel = $('select[name="id"]', form);
         const variant = sw ? sw.dataset.name : sel ? sel.selectedOptions[0].textContent.split('·')[0].trim() : '';
-        const price = sw ? Math.round(parseFloat(sw.dataset.price.replace(/[^\d,]/g, '').replace(',', '.')) * 100) : +btn.dataset.price;
+        const price = sw && sw.dataset.price ? Math.round(parseFloat(sw.dataset.price.replace(/[^\d,]/g, '').replace(',', '.')) * 100) : +btn.dataset.price;
         if (!hit) items.push({ id, qty, title: btn.dataset.title, variant, price, url: btn.dataset.url, img: (sw && sw.dataset.img) || btn.dataset.img });
         writePreview(items);
         setCount(items.reduce((s, i) => s + i.qty, 0));

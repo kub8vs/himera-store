@@ -18,6 +18,13 @@
         "default": true
       },
       {
+        "type": "checkbox",
+        "id": "hide_prices",
+        "label": "Ukryj ceny",
+        "info": "Włączone: ceny nie są widoczne nigdzie na stronie. Odznacz, gdy mają się pokazać.",
+        "default": true
+      },
+      {
         "type": "text",
         "id": "locked_label",
         "label": "Napis na przycisku z kłódką",

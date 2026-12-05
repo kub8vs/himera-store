@@ -12,7 +12,8 @@
     "color_bone": "#ECE6E0",
     "color_blood": "#C4161C",
     "easter_eggs": true,
-    "away_title": "Wróć do ruchu."
+    "away_title": "Wróć do ruchu.",
+    "hide_prices": true
   },
   "presets": {
     "Default": {
@@ -28,7 +29,8 @@
       "color_bone": "#ECE6E0",
       "color_blood": "#C4161C",
       "easter_eggs": true,
-      "away_title": "Wróć do ruchu."
+      "away_title": "Wróć do ruchu.",
+      "hide_prices": true
     }
   }
 }
