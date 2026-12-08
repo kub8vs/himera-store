@@ -16,12 +16,21 @@
       <ul class="cartp__list">
         {%- for item in cart.items -%}
           <li class="cartp__item">
-            <a class="cartp__img" href="{{ item.url }}">{{ item.image | image_url: width: 240 | image_tag: alt: item.product.title, width: 96, height: 96, loading: 'lazy' }}</a>
+            <a class="cartp__img" href="{{ item.url }}">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 240 | image_tag: alt: item.product.title, width: 96, height: 96, loading: 'lazy' }}
+              {%- else -%}
+                {%- capture ci -%}{% render 'hm-media', p: item.product, kind: 'show' %}{%- endcapture -%}
+                {%- assign ci = ci | strip | split: ',' | first -%}
+                {%- if ci != blank -%}<img src="{{ ci }}" alt="{{ item.product.title | escape }}" width="96" height="96" loading="lazy">{%- endif -%}
+              {%- endif -%}
+            </a>
             <div class="cartp__meta">
               <a href="{{ item.url }}">{{ item.product.title }}</a>
               {%- unless item.product.has_only_default_variant -%}
                 {%- for o in item.options_with_values -%}<span class="mono">{{ o.name }}: {{ o.value }}</span>{%- endfor -%}
               {%- endunless -%}
+              {%- for pr in item.properties -%}{%- unless pr.last == blank or pr.first contains '_' -%}<span class="mono">{{ pr.first }}: {{ pr.last }}</span>{%- endunless -%}{%- endfor -%}
               <span class="mono">{{ item.final_price | money }}</span>
             </div>
             <div class="cartp__step" data-step-wrap>

@@ -26,7 +26,9 @@
   assign mat = p.metafields.custom.material.value | default: hm_m
   assign size = p.metafields.custom.size.value | default: hm_z
   capture base_url
-    echo base | image_url: width: 1200
+    if base
+      echo base | image_url: width: 1200
+    endif
   endcapture
   capture hm_show
     render 'hm-media', p: p, kind: 'show'
@@ -115,7 +117,7 @@
         <div class="sr__buy sr__buy--locked">{% render 'buy-lock' %}</div>
       {%- else -%}
       <div class="sr__buy">
-        <button class="btn btn--bone" type="submit" data-add data-sr-add data-title="{{ pt | escape }}" data-price="{{ variant.price | default: p.price }}" data-url="{{ p.url }}" data-img="{{ p.featured_image | image_url: width: 300 }}"{% unless variant.available %} disabled{% endunless %}>
+        <button class="btn btn--bone" type="submit" data-add data-sr-add data-title="{{ pt | escape }}" data-price="{{ variant.price | default: p.price }}" data-url="{{ p.url }}" data-img="{% if p.featured_image %}{{ p.featured_image | image_url: width: 300 }}{% endif %}"{% unless variant.available %} disabled{% endunless %}>
           <span data-sr-addlab data-on="{{ 'products.add_to_cart' | t }}" data-off="{{ 'products.sold_out' | t }}">{% if variant.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span>
         </button>
         <button class="btn btn--line" type="submit" data-sr-now-buy{% unless variant.available %} disabled{% endunless %}>Kup teraz</button>
