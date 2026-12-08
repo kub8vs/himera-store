@@ -70,19 +70,19 @@
         "type": "textarea",
         "id": "ship_text",
         "label": "Tekst przy produkcie",
-        "default": "Zamów swoje produkty już teraz. Wszystkie zamówienia z tego dropu zaczniemy wysyłać od 16 grudnia 2026 r."
+        "default": "Zamów już teraz. Koszulki i kominiarki z tego dropu zaczniemy wysyłać od 16 grudnia 2026 r."
       },
       {
         "type": "textarea",
         "id": "ship_cart",
         "label": "Tekst w koszyku",
-        "default": "Pamiętaj: produkty z najnowszego dropu wysyłamy od 16.12.2026. Termin dotyczy całego zamówienia."
+        "default": "Pamiętaj: koszulki i kominiarki z najnowszego dropu wysyłamy od 16.12.2026. Termin dotyczy całego zamówienia."
       },
       {
         "type": "text",
         "id": "ship_bar",
         "label": "Pasek na górze strony",
-        "default": "Nowa kolekcja już dostępna · wysyłka od 16.12.2026"
+        "default": "Nowa kolekcja już dostępna · koszulki i kominiarki wysyłamy od 16.12.2026"
       }
     ]
   },

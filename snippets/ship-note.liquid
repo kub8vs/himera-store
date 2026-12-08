@@ -1,10 +1,27 @@
-{%- comment -%} Shipping date note, shown once sales are open. kind: product | cart {%- endcomment -%}
-{%- unless settings.orders_locked -%}
-{%- if settings.ship_note_on != false -%}
+{%- comment -%} Shipping date note for koszulki + kominiarki (ship from 16.12). kind: product (pass p) | cart {%- endcomment -%}
+{%- liquid
+  assign show = false
+  if kind == 'cart'
+    for it in cart.items
+      assign t = it.product.title | append: ' ' | append: it.product.handle | downcase
+      if t contains 'koszul' or t contains 'kominiar'
+        assign show = true
+      endif
+    endfor
+  else
+    assign t = p.title | append: ' ' | append: p.handle | downcase
+    if t contains 'koszul' or t contains 'kominiar'
+      assign show = true
+    endif
+  endif
+  if settings.orders_locked or settings.ship_note_on == false
+    assign show = false
+  endif
+-%}
+{%- if show -%}
   {%- if kind == 'cart' -%}
-    <p class="ship-note ship-note--cart"><i aria-hidden="true"></i><span>{{ settings.ship_cart | default: 'Pamiętaj: produkty z najnowszego dropu wysyłamy od 16.12.2026. Termin dotyczy całego zamówienia.' }}</span></p>
+    <p class="ship-note ship-note--cart"><i aria-hidden="true"></i><span>{{ settings.ship_cart | default: 'Pamiętaj: koszulki i kominiarki z najnowszego dropu wysyłamy od 16.12.2026. Termin dotyczy całego zamówienia.' }}</span></p>
   {%- else -%}
-    <div class="ship-note"><i aria-hidden="true"></i><div><strong>{{ settings.ship_title | default: 'NOWA KOLEKCJA JUŻ DOSTĘPNA.' }}</strong><span>{{ settings.ship_text | default: 'Zamów swoje produkty już teraz. Wszystkie zamówienia z tego dropu zaczniemy wysyłać od 16 grudnia 2026 r.' }}</span></div></div>
+    <div class="ship-note"><i aria-hidden="true"></i><div><strong>{{ settings.ship_title | default: 'NOWA KOLEKCJA JUŻ DOSTĘPNA.' }}</strong><span>{{ settings.ship_text | default: 'Zamów już teraz. Koszulki i kominiarki z tego dropu zaczniemy wysyłać od 16 grudnia 2026 r.' }}</span></div></div>
   {%- endif -%}
 {%- endif -%}
-{%- endunless -%}
