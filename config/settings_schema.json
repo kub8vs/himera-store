@@ -15,14 +15,14 @@
         "id": "orders_locked",
         "label": "Zamówienia zablokowane (drop wkrótce)",
         "info": "Włączone: sklep można przeglądać, ale przyciski kupowania mają kłódkę, koszyk jest czyszczony, a do kasy nie da się przejść. Odznacz w dniu startu dropu.",
-        "default": true
+        "default": false
       },
       {
         "type": "text",
         "id": "drop_at",
         "label": "Start dropu (licznik)",
         "info": "Data i godzina startu, np. 2026-12-08 18:00 (czas polski). Puste: bez licznika.",
-        "default": "2026-12-08 18:00"
+        "default": ""
       },
       {
         "type": "text",
@@ -35,7 +35,7 @@
         "id": "hide_prices",
         "label": "Ukryj ceny",
         "info": "Włączone: ceny nie są widoczne nigdzie na stronie. Odznacz, gdy mają się pokazać.",
-        "default": true
+        "default": false
       },
       {
         "type": "text",

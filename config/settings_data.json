@@ -1,6 +1,6 @@
 {
   "current": {
-    "orders_locked": true,
+    "orders_locked": false,
     "locked_label": "Zamawianie wkrótce",
     "locked_note": "Drop startuje wkrótce. Zamówienia ruszą razem z nim.",
     "logo_width": 54,
@@ -13,8 +13,8 @@
     "color_blood": "#C4161C",
     "easter_eggs": true,
     "away_title": "Wróć do ruchu.",
-    "hide_prices": true,
-    "drop_at": "2026-12-08 18:00",
+    "hide_prices": false,
+    "drop_at": "",
     "ship_note_on": true,
     "ship_title": "NOWA KOLEKCJA JUŻ DOSTĘPNA.",
     "ship_text": "Zamów swoje produkty już teraz. Wszystkie zamówienia z tego dropu zaczniemy wysyłać od 16 grudnia 2026 r.",
@@ -23,7 +23,7 @@
   },
   "presets": {
     "Default": {
-      "orders_locked": true,
+      "orders_locked": false,
       "locked_label": "Zamawianie wkrótce",
       "locked_note": "Drop startuje wkrótce. Zamówienia ruszą razem z nim.",
       "logo_width": 54,
@@ -36,8 +36,8 @@
       "color_blood": "#C4161C",
       "easter_eggs": true,
       "away_title": "Wróć do ruchu.",
-      "hide_prices": true,
-      "drop_at": "2026-12-08 18:00",
+      "hide_prices": false,
+      "drop_at": "",
       "ship_note_on": true,
       "ship_title": "NOWA KOLEKCJA JUŻ DOSTĘPNA.",
       "ship_text": "Zamów swoje produkty już teraz. Wszystkie zamówienia z tego dropu zaczniemy wysyłać od 16 grudnia 2026 r.",
