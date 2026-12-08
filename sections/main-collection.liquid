@@ -9,7 +9,10 @@
   assign picks = section.blocks | where: 'type', 'product'
   assign total = 0
   for block in picks
-    if block.settings.product != blank
+    capture h
+      render 'sr-resolve', b: block
+    endcapture
+    if h != blank
       assign total = total | plus: 1
     endif
   endfor
@@ -54,8 +57,9 @@
   <div class="sr__details" data-sr-details>
     {%- assign n = 0 -%}
     {%- for block in picks -%}
-      {%- assign p = block.settings.product -%}
-      {%- if p != blank -%}
+      {%- capture h -%}{% render 'sr-resolve', b: block %}{%- endcapture -%}
+      {%- assign p = all_products[h] -%}
+      {%- if h != blank and p != blank -%}
         {% render 'sr-item', p: p, idx: n, total: total, label: block.settings.label, heading: block.settings.heading, points: block.settings.slogans %}
         {%- assign n = n | plus: 1 -%}
       {%- endif -%}
@@ -70,8 +74,9 @@
   <div class="sr__stories">
     {%- assign n = 0 -%}
     {%- for block in picks -%}
-      {%- assign p = block.settings.product -%}
-      {%- if p != blank -%}
+      {%- capture h -%}{% render 'sr-resolve', b: block %}{%- endcapture -%}
+      {%- assign p = all_products[h] -%}
+      {%- if h != blank and p != blank -%}
         {% render 'sr-story', p: p, b: block, idx: n, s: section.settings %}
         {%- assign n = n | plus: 1 -%}
       {%- endif -%}

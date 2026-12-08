@@ -1,0 +1,26 @@
+{%- comment -%}
+  Prints the handle of the block's product. If the picked product is missing (deleted, renamed, new handle),
+  it finds a store product whose title holds every word of the block's label (e.g. "Kominiarka biała").
+{%- endcomment -%}
+{%- liquid
+  if b.settings.product != blank
+    echo b.settings.product.handle
+  elsif b.settings.label != blank
+    assign want = b.settings.label | downcase | replace: 'ł', 'l' | replace: 'Ł', 'l' | replace: 'ą', 'a' | replace: 'ę', 'e' | split: ' '
+    assign found = ''
+    for q in collections.all.products
+      assign t = q.title | downcase | replace: 'ł', 'l' | replace: 'Ł', 'l' | replace: 'ą', 'a' | replace: 'ę', 'e'
+      assign ok = true
+      for w in want
+        unless t contains w
+          assign ok = false
+        endunless
+      endfor
+      if ok
+        assign found = q.handle
+        break
+      endif
+    endfor
+    echo found
+  endif
+-%}
