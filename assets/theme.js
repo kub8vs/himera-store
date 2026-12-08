@@ -882,7 +882,7 @@
       if (!type || type.value !== 'customer') return;
       f.addEventListener('submit', (e) => {
         e.preventDefault();
-        f.innerHTML = `<p class="join__ok mono" role="status">${T.success}</p>`;
+        f.innerHTML = `<p class="join__ok mono" role="status">${T.success}</p><div class="join__code"><span class="mono">Twój kod -10% na cały sklep</span><strong>BLACK10</strong></div>`;
       });
     });
   }

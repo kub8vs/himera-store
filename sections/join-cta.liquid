@@ -34,6 +34,10 @@
         <input type="hidden" name="contact[tags]" value="newsletter">
         {%- if form.posted_successfully? -%}
           <p class="join__ok mono" role="status">{{ 'newsletter.success' | t }}</p>
+          {%- assign jc = section.settings.code | default: 'BLACK10' -%}
+          {%- if jc != blank and section.settings.code_on != false -%}
+            <div class="join__code"><span class="mono">{{ section.settings.code_label | default: 'Twój kod -10% na cały sklep' }}</span><strong>{{ jc }}</strong></div>
+          {%- endif -%}
         {%- else -%}
           <label class="visually-hidden" for="join-email">{{ 'newsletter.label' | t }}</label>
           <div class="join__field" data-reveal>
@@ -72,8 +76,11 @@
     { "type": "text", "id": "kicker", "label": "Nadtytuł", "default": "LISTA HIMERY" },
     { "type": "text", "id": "heading", "label": "Nagłówek", "info": "Znak | łamie linię.", "default": "Bądź|pierwszy|przy dropie." },
     { "type": "textarea", "id": "text", "label": "Tekst", "default": "Zapisz się, a dowiesz się o dropie jako pierwszy. Bez spamu, tylko nowe serie, spoty i rzeczy, których nie wrzucamy nigdzie indziej." },
-    { "type": "text", "id": "note", "label": "Dopisek pod polem", "default": "Zero spamu. Wypisujesz się jednym kliknięciem." },
+    { "type": "text", "id": "note", "label": "Dopisek pod polem", "default": "Po zapisie dostajesz kod -10% na cały sklep. Zero spamu." },
     { "type": "text", "id": "ig_label", "label": "Link do Instagrama", "default": "Albo napisz do nas na Instagramie" },
+    { "type": "checkbox", "id": "code_on", "label": "Po zapisie pokaż kod rabatowy", "default": true },
+    { "type": "text", "id": "code", "label": "Kod rabatowy (musi istnieć w Rabatach Shopify)", "default": "BLACK10" },
+    { "type": "text", "id": "code_label", "label": "Napis nad kodem", "default": "Twój kod -10% na cały sklep" },
     { "type": "checkbox", "id": "show_figure", "label": "Pokaż zdjęcie lub logo obok", "default": true },
     { "type": "checkbox", "id": "show_portrait", "label": "Pokaż zdjęcie (wyłączone: duże logo)", "default": false },
     { "type": "image_picker", "id": "image", "label": "Zdjęcie (wycięte, przezroczyste tło)" }
