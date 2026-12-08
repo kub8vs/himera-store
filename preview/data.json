@@ -183,7 +183,32 @@
      "alt": "Czarna kominiarka Himery, napis z boku",
      "width": 1100,
      "height": 1650
-    },
+    }
+   ],
+   "showcase": "/media/kominiarka-czarna.webp",
+   "short": "Kominiarka",
+   "variants": [
+    {
+     "title": "Czarna",
+     "available": true,
+     "showcase": "/media/kominiarka-czarna.webp"
+    }
+   ],
+   "material": "",
+   "size": "Uniwersalny (unisex)",
+   "meta": "Jeden rozmiar · unisex"
+  },
+  {
+   "id": 901,
+   "handle": "kominiarka-himery-biala",
+   "title": "KOMINIARKA HIMERY BIAŁA",
+   "code": "HMR-01",
+   "type": "Akcesoria",
+   "price": 13999,
+   "compare_at_price": 15999,
+   "available": true,
+   "description": "<p>Kominiarka z logo Himery, ta sama, którą widzisz na nagraniach. Logo Himery na wysokości ust.</p>",
+   "images": [
     {
      "src": "/media/kominiarka-biala-foto-1.webp",
      "alt": "Biała kominiarka Himery",
@@ -215,18 +240,14 @@
      "height": 1200
     }
    ],
-   "showcase": "/media/kominiarka-czarna.webp",
+   "showcase": "/media/kominiarka-biala.webp",
    "short": "Kominiarka",
    "variants": [
     {
-     "title": "Czarna",
-     "available": true,
-     "showcase": "/media/kominiarka-czarna.webp"
-    },
-    {
      "title": "Biała",
      "available": true,
-     "showcase": "/media/kominiarka-biala.webp"
+     "showcase": "/media/kominiarka-biala.webp",
+     "id": 900
     }
    ],
    "material": "",

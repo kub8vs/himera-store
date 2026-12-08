@@ -18,6 +18,14 @@
   capture hm_d
     render 'hm-text', p: p, kind: 'desc'
   endcapture
+  capture hm_k
+    render 'hm-key', p: p
+  endcapture
+  assign hm_k = hm_k | strip
+  assign item_tone = 'dark'
+  if hm_k == 'kominiarka-b'
+    assign item_tone = 'light'
+  endif
   assign pt = hm_t | default: p.title
   assign base = p.metafields.custom.showcase_image.value | default: p.featured_image
   assign code = p.metafields.custom.code.value | default: hm_c | default: p.type
@@ -42,7 +50,7 @@
   assign num = idx | plus: 1 | prepend: '0' | slice: -2, 2
   assign tot = total | prepend: '0' | slice: -2, 2
 -%}
-<article class="sr__item" data-sr-item="{{ idx }}" data-handle="{{ p.handle }}" data-code="{{ code | escape }}" data-title="{{ pt | escape }}" data-short="{{ short | escape }}" data-heading="{{ heading | default: pt | escape }}" data-img="{{ base_url }}">
+<article class="sr__item" data-sr-item="{{ idx }}" data-tone="{{ item_tone }}" data-handle="{{ p.handle }}" data-code="{{ code | escape }}" data-title="{{ pt | escape }}" data-short="{{ short | escape }}" data-heading="{{ heading | default: pt | escape }}" data-img="{{ base_url }}">
   <div class="sr__info">
     <span class="mono sr__meta">{{ num }} / {{ tot }}{% if mat != blank %} — {{ mat }}{% endif %}{% if size != blank %} · {{ size }}{% endif %}</span>
     <h2 class="sr__name" data-sr-split>{{ pt }}</h2>

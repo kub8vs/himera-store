@@ -7,14 +7,14 @@
           "type": "product",
           "settings": {
             "product": "wkrotce-dostepne",
-            "label": "Kominiarka",
-            "slogans": "Logo Himery przy ustach|Czarna albo biała|Jeden rozmiar, unisex",
+            "label": "Kominiarka czarna",
+            "slogans": "Logo Himery przy ustach|Haft, który widać z daleka|Jeden rozmiar, unisex",
             "story_1_title": "Anonimowość w ruchu.",
             "story_1_text": "Kominiarka, którą Himera nosi na nagraniach. Zakładasz ją i jesteś częścią ruchu, a nie tłumu.",
             "story_2_title": "Znak przy ustach.",
             "story_2_text": "Logo Himery na wysokości ust. Widać je z daleka, na zdjęciach i na filmach.",
             "story_3_title": "Jeden rozmiar.",
-            "story_3_text": "Uniwersalny krój unisex. Jedna kominiarka pasuje każdemu, w czerni albo w bieli."
+            "story_3_text": "Uniwersalny krój unisex. Jedna kominiarka pasuje każdemu."
           }
         },
         "p2": {
@@ -88,11 +88,26 @@
             "story_3_title": "Biała na ciemne auta.",
             "story_3_text": "Biała folia mocno odcina się od ciemnego lakieru i szyby. Przyklejasz ją w kilka minut."
           }
+        },
+        "p1b": {
+          "type": "product",
+          "settings": {
+            "product": "kominiarka-himery-biala",
+            "label": "Kominiarka biała",
+            "slogans": "Logo Himery przy ustach|Haft, który widać z daleka|Jeden rozmiar, unisex",
+            "story_1_title": "Anonimowość w ruchu.",
+            "story_1_text": "Kominiarka, którą Himera nosi na nagraniach. Zakładasz ją i jesteś częścią ruchu, a nie tłumu.",
+            "story_2_title": "Znak przy ustach.",
+            "story_2_text": "Logo Himery na wysokości ust. Widać je z daleka, na zdjęciach i na filmach.",
+            "story_3_title": "Jeden rozmiar.",
+            "story_3_text": "Uniwersalny krój unisex. Jedna kominiarka pasuje każdemu."
+          }
         }
       },
       "block_order": [
         "p0",
         "p1",
+        "p1b",
         "p2",
         "p2w",
         "p4",

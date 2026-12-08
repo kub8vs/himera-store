@@ -8,7 +8,11 @@
   elsif t contains 'koszul'
     assign key = 'koszulka'
   elsif t contains 'kominiar'
-    assign key = 'kominiarka'
+    if t contains 'biał' or t contains 'bial' or raw contains 'BIAŁ' or t contains 'white'
+      assign key = 'kominiarka-b'
+    else
+      assign key = 'kominiarka'
+    endif
   elsif t contains 'flag'
     assign key = 'flaga'
   elsif t contains 'naklej' or t contains 'sticker' or t contains 'wlep'

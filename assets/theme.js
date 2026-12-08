@@ -502,7 +502,7 @@
     };
     // white variant: the ring light turns white
     const setTone = (light) => sr.classList.toggle('is-white', !!light);
-    const toneOf = (k) => { const on = $('[data-sr-var][aria-checked="true"]', items[k]); return on && on.dataset.tone === 'light'; };
+    const toneOf = (k) => { const on = $('[data-sr-var][aria-checked="true"]', items[k]); return on ? on.dataset.tone === 'light' : items[k].dataset.tone === 'light'; };
     let swapT;
     const go = (k, dir) => {
       k = (k + N) % N;
