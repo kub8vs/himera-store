@@ -641,6 +641,7 @@
         sws.forEach((x) => x.setAttribute('aria-checked', x === sw ? 'true' : 'false'));
         idIn.value = sw.dataset.srVar;
         $('[data-sr-optname]', it).textContent = sw.dataset.name;
+        { const pp = $('[data-sr-prop]', it); if (pp) pp.value = sw.dataset.name; }
         { const pr = $('[data-sr-price]', it); if (pr) pr.textContent = sw.dataset.price; }
         const ok = sw.dataset.available === 'true';
         if (add) { add.disabled = !ok; buyNow.disabled = !ok; addLab.textContent = ok ? addLab.dataset.on : addLab.dataset.off; if (notify) notify.hidden = ok; }

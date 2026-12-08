@@ -96,6 +96,7 @@
         {%- if hm_light != blank -%}
           {%- assign light_url = hm_light | split: ',' | first -%}
           <div class="sr__opts" role="radiogroup" aria-label="Kolor">
+            <input type="hidden" name="properties[Kolor]" value="Czarna" data-sr-prop>
             <span class="mono sr__optlab">Kolor: <b data-sr-optname>Czarna</b></span>
             <div class="sr__swatches">
               <button type="button" class="sr__sw sr__sw--dark" role="radio" aria-checked="true" data-sr-var="{{ variant.id }}" data-tone="dark" data-name="Czarna" data-available="{{ variant.available }}" data-img="{{ base_url }}"><i aria-hidden="true"></i><span>Czarna</span></button>
