@@ -78,6 +78,14 @@
       if im.aspect_ratio and im.aspect_ratio < 0.9
         assign photo = true
       endif
+      assign cap = ''
+      if hm_src contains 'koszulka-foto-1'
+        assign cap = 'Mężczyzna 180 cm · rozmiar L'
+      elsif hm_src contains 'koszulka-foto-2'
+        assign cap = 'On 180 cm · rozmiar L &nbsp;/&nbsp; Ona 153 cm · rozmiar M'
+      elsif hm_src contains 'koszulka-foto-3'
+        assign cap = 'Kobieta 153 cm · rozmiar M'
+      endif
       if hm_src != blank
         assign photo = false
         if hm_src contains '-foto-'
@@ -105,7 +113,7 @@
           {%- else -%}
             {{ im | image_url: width: 1400 | image_tag: loading: 'lazy', alt: t | default: p.title }}
           {%- endif -%}
-        </span><i class="sr__spot" aria-hidden="true"></i></figure>
+        </span><i class="sr__spot" aria-hidden="true"></i>{%- if cap != blank -%}<figcaption class="sr__cap mono">{{ cap }}</figcaption>{%- endif -%}</figure>
       </section>
     {%- endif -%}
   {%- endfor -%}

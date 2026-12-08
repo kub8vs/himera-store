@@ -164,7 +164,7 @@
    "price": 13999,
    "compare_at_price": 15999,
    "available": true,
-   "description": "<p>Kominiarka z logo Himery, ta sama, którą widzisz na nagraniach. Lekki, oddychający materiał, haft na wysokości ust.</p>",
+   "description": "<p>Kominiarka z logo Himery, ta sama, którą widzisz na nagraniach. Logo Himery na wysokości ust.</p>",
    "images": [
     {
      "src": "/media/kominiarka-czarna-foto-1.webp",
@@ -229,9 +229,9 @@
      "showcase": "/media/kominiarka-biala.webp"
     }
    ],
-   "material": "96% wiskoza, 4% elastan",
+   "material": "",
    "size": "Uniwersalny (unisex)",
-   "meta": "96% wiskoza · 4% elastan · unisex"
+   "meta": "Jeden rozmiar · unisex"
   },
   {
    "id": 2,
