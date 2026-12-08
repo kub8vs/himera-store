@@ -14,7 +14,12 @@
     "easter_eggs": true,
     "away_title": "Wróć do ruchu.",
     "hide_prices": true,
-    "drop_at": "2026-12-08 18:00"
+    "drop_at": "2026-12-08 18:00",
+    "ship_note_on": true,
+    "ship_title": "NOWA KOLEKCJA JUŻ DOSTĘPNA.",
+    "ship_text": "Zamów swoje produkty już teraz. Wszystkie zamówienia z tego dropu zaczniemy wysyłać od 16 grudnia 2026 r.",
+    "ship_cart": "Pamiętaj: produkty z najnowszego dropu wysyłamy od 16.12.2026. Termin dotyczy całego zamówienia.",
+    "ship_bar": "Nowa kolekcja już dostępna · wysyłka od 16.12.2026"
   },
   "presets": {
     "Default": {
@@ -32,7 +37,12 @@
       "easter_eggs": true,
       "away_title": "Wróć do ruchu.",
       "hide_prices": true,
-      "drop_at": "2026-12-08 18:00"
+      "drop_at": "2026-12-08 18:00",
+      "ship_note_on": true,
+      "ship_title": "NOWA KOLEKCJA JUŻ DOSTĘPNA.",
+      "ship_text": "Zamów swoje produkty już teraz. Wszystkie zamówienia z tego dropu zaczniemy wysyłać od 16 grudnia 2026 r.",
+      "ship_cart": "Pamiętaj: produkty z najnowszego dropu wysyłamy od 16.12.2026. Termin dotyczy całego zamówienia.",
+      "ship_bar": "Nowa kolekcja już dostępna · wysyłka od 16.12.2026"
     }
   }
 }

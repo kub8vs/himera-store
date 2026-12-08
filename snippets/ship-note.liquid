@@ -1,0 +1,10 @@
+{%- comment -%} Shipping date note, shown once sales are open. kind: product | cart {%- endcomment -%}
+{%- unless settings.orders_locked -%}
+{%- if settings.ship_note_on != false -%}
+  {%- if kind == 'cart' -%}
+    <p class="ship-note ship-note--cart"><i aria-hidden="true"></i><span>{{ settings.ship_cart | default: 'Pamiętaj: produkty z najnowszego dropu wysyłamy od 16.12.2026. Termin dotyczy całego zamówienia.' }}</span></p>
+  {%- else -%}
+    <div class="ship-note"><i aria-hidden="true"></i><div><strong>{{ settings.ship_title | default: 'NOWA KOLEKCJA JUŻ DOSTĘPNA.' }}</strong><span>{{ settings.ship_text | default: 'Zamów swoje produkty już teraz. Wszystkie zamówienia z tego dropu zaczniemy wysyłać od 16 grudnia 2026 r.' }}</span></div></div>
+  {%- endif -%}
+{%- endif -%}
+{%- endunless -%}

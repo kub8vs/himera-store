@@ -1483,3 +1483,10 @@ html.sr-on .ftr { display: none; }
 .buy-lock__cd.is-live .buy-lock__t { display: none; }
 @keyframes cdPulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .buy-lock__lbl i { animation: none; } }
+
+/* shipping date note (drop open, ships later) */
+.ship-note { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 14px 18px; border-radius: 18px; background: rgba(196, 22, 28, .10); box-shadow: inset 0 0 0 1px rgba(196, 22, 28, .28); backdrop-filter: blur(10px); color: var(--bone); font-size: 13px; line-height: 1.5; text-align: left; }
+.ship-note i { flex: none; width: 7px; height: 7px; margin-top: 6px; border-radius: 50%; background: var(--blood); box-shadow: 0 0 10px var(--blood); }
+.ship-note strong { display: block; font-family: var(--display); font-weight: 400; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.ship-note span { color: rgba(236, 230, 224, .78); }
+.ship-note--cart { margin: 6px 0 14px; }

@@ -42,6 +42,7 @@
         {%- if settings.orders_locked -%}
           {% render 'buy-lock' %}
         {%- else -%}
+          {% render 'ship-note', kind: 'cart' %}
           <button class="btn btn--bone" type="submit" name="checkout">{{ 'cart.checkout' | t }}{% render 'icon-arrow' %}</button>
         {%- endif -%}
       </div>

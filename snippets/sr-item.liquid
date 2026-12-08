@@ -119,6 +119,7 @@
         </button>
         <button class="btn btn--line" type="submit" data-sr-now-buy{% unless variant.available %} disabled{% endunless %}>Kup teraz</button>
       </div>
+      {% render 'ship-note', kind: 'product' %}
       {%- endif -%}
       {%- unless settings.orders_locked -%}
       <a class="sr__notify mono" href="{{ routes.root_url }}#dolacz"{% if variant.available %} hidden{% endif %} data-sr-notify>{{ 'products.notify' | t }} <span aria-hidden="true">↗</span></a>

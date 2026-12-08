@@ -1,5 +1,13 @@
-{%- if settings.announcement != blank -%}
-<div class="announce"><span>{{ settings.announcement }}</span></div>
+{%- liquid
+  assign ann = settings.announcement
+  unless settings.orders_locked
+    if settings.ship_note_on != false and settings.ship_bar != blank
+      assign ann = settings.ship_bar
+    endif
+  endunless
+-%}
+{%- if ann != blank -%}
+<div class="announce"><span>{{ ann }}</span></div>
 {%- endif -%}
 {% schema %}
 { "name": "Pasek informacji", "settings": [] }
